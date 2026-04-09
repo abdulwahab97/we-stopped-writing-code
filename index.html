@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Native Agentic Engineering Workflow — Travly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="presentation.css">
+</head>
+<body>
+
+<!-- Geometric Background -->
+<div class="geo-bg" id="gradientBg">
+  <!-- SVG noise grain overlay -->
+  <svg class="grain" width="100%" height="100%">
+    <filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/></filter>
+    <rect width="100%" height="100%" filter="url(#noiseFilter)"/>
+  </svg>
+  <!-- Dot grid -->
+  <div class="dot-grid"></div>
+  <!-- Floating geometric wireframes with light fills -->
+  <div class="geo-shape geo-shape-1" id="orb1">
+    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="10" width="100" height="100" rx="4" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity="0.06"/>
+      <rect x="30" y="30" width="60" height="60" rx="2" stroke="currentColor" stroke-width="0.75" fill="currentColor" fill-opacity="0.04"/>
+    </svg>
+  </div>
+  <div class="geo-shape geo-shape-2" id="orb2">
+    <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="70" cy="70" r="60" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity="0.05"/>
+      <circle cx="70" cy="70" r="35" stroke="currentColor" stroke-width="0.75" fill="currentColor" fill-opacity="0.04"/>
+      <circle cx="70" cy="70" r="12" stroke="currentColor" stroke-width="0.5" fill="currentColor" fill-opacity="0.08"/>
+    </svg>
+  </div>
+  <div class="geo-shape geo-shape-3" id="orb3">
+    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="60,5 115,90 5,90" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity="0.05"/>
+      <polygon points="60,30 95,85 25,85" stroke="currentColor" stroke-width="0.75" fill="currentColor" fill-opacity="0.04"/>
+    </svg>
+  </div>
+  <!-- Additional scattered color shapes -->
+  <div class="geo-shape geo-shape-4">
+    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="40" cy="40" r="36" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.07"/>
+    </svg>
+  </div>
+  <div class="geo-shape geo-shape-5">
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="5" y="5" width="90" height="90" rx="20" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.05"/>
+      <line x1="5" y1="50" x2="95" y2="50" stroke="currentColor" stroke-width="0.5" opacity="0.4"/>
+      <line x1="50" y1="5" x2="50" y2="95" stroke="currentColor" stroke-width="0.5" opacity="0.4"/>
+    </svg>
+  </div>
+  <div class="geo-shape geo-shape-6">
+    <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="30,2 58,30 30,58 2,30" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.06"/>
+    </svg>
+  </div>
+  <!-- Colored floating dots -->
+  <div class="geo-dot geo-dot-1"></div>
+  <div class="geo-dot geo-dot-2"></div>
+  <div class="geo-dot geo-dot-3"></div>
+  <div class="geo-dot geo-dot-4"></div>
+  <div class="geo-dot geo-dot-5"></div>
+  <!-- Accent color bars -->
+  <div class="accent-bar accent-bar-1"></div>
+  <div class="accent-bar accent-bar-2"></div>
+  <div class="accent-bar accent-bar-3"></div>
+</div>
+
+<!-- Progress Bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Slide Counter -->
+<div class="slide-counter">
+  <span class="counter-current" id="counterCurrent"><span class="counter-num">1</span></span>
+  <span class="counter-sep">/</span>
+  <span class="counter-total" id="counterTotal">45</span>
+</div>
+
+
+<!-- Speaker Badge -->
+<div class="speaker-badge" id="speakerBadge">
+  <div class="speaker-pulse"></div>
+  <img class="speaker-img" id="speakerImg" src="PM.png" alt="">
+  <div class="speaker-info">
+    <span class="speaker-label">Speaking</span>
+    <span class="speaker-name" id="speakerName">Abdul Wahab</span>
+  </div>
+</div>
+
+<!-- Camera Feed -->
+<div class="cam-widget" id="camWidget">
+  <div class="cam-border-glow"></div>
+  <div class="cam-dot"></div>
+  <video id="camVideo" autoplay muted playsinline></video>
+  <div class="cam-off-label" id="camOffLabel">Camera Off</div>
+  <button class="cam-toggle" id="camToggle" title="Toggle camera">
+    <span class="cam-toggle-icon" id="camToggleIcon">📷</span>
+  </button>
+</div>
+
+<!-- Slide Dots (car road pagination) -->
+<div class="slide-dots" id="slideDots">
+  <div class="road-track" id="roadTrack">
+    <div class="road-line"></div>
+    <div class="road-dashes"></div>
+  </div>
+  <div class="car-container" id="carContainer">
+    <div class="smoke-system" id="smokeSystem"></div>
+    <svg class="car-svg" viewBox="0 0 48 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Car body -->
+      <path d="M8 14 L12 6 L30 6 L36 10 L42 10 L44 14 L44 18 L4 18 L4 14 Z" fill="var(--coral)"/>
+      <!-- Roof accent -->
+      <path d="M12 6 L30 6 L36 10 L11 10 Z" fill="#C06B52"/>
+      <!-- Windows -->
+      <path d="M14 7 L18 7 L18 10 L13 10 Z" fill="rgba(220,240,255,0.85)"/>
+      <path d="M20 7 L28 7 L33 10 L20 10 Z" fill="rgba(220,240,255,0.85)"/>
+      <!-- Headlight -->
+      <rect x="42" y="11" width="3" height="3" rx="1" fill="var(--lime)" opacity="0.95"/>
+      <!-- Rear light -->
+      <rect x="4" y="13" width="2" height="3" rx="1" fill="#ff4757"/>
+      <!-- Bumpers -->
+      <rect x="3" y="14" width="1.5" height="4" rx="0.5" fill="var(--gray-500)"/>
+      <rect x="43.5" y="14" width="1.5" height="4" rx="0.5" fill="var(--gray-500)"/>
+      <!-- Wheels -->
+      <circle cx="14" cy="18" r="4.2" fill="var(--gray-700)"/>
+      <circle cx="14" cy="18" r="2.2" fill="var(--gray-200)" class="wheel wheel-rear"/>
+      <circle cx="36" cy="18" r="4.2" fill="var(--gray-700)"/>
+      <circle cx="36" cy="18" r="2.2" fill="var(--gray-200)" class="wheel wheel-front"/>
+      <!-- Wheel spokes (for spin visibility) -->
+      <line x1="14" y1="15.8" x2="14" y2="20.2" stroke="var(--gray-500)" stroke-width="0.7" class="spoke spoke-rear"/>
+      <line x1="12.4" y1="16.8" x2="15.6" y2="19.2" stroke="var(--gray-500)" stroke-width="0.7" class="spoke spoke-rear"/>
+      <line x1="36" y1="15.8" x2="36" y2="20.2" stroke="var(--gray-500)" stroke-width="0.7" class="spoke spoke-front"/>
+      <line x1="34.4" y1="16.8" x2="37.6" y2="19.2" stroke="var(--gray-500)" stroke-width="0.7" class="spoke spoke-front"/>
+    </svg>
+  </div>
+  <div class="checkposts" id="checkposts"></div>
+  <div class="mile-markers" id="mileMarkers"></div>
+</div>
+
+<!-- Navigation Arrows -->
+<div class="nav-arrows">
+  <button class="nav-btn disabled" id="prevBtn" aria-label="Previous slide">&#8592;</button>
+  <button class="nav-btn" id="nextBtn" aria-label="Next slide">&#8594;</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- PM PRESENTATION — Abdul Wahab (Slides 0-12)            -->
+<!-- ═══════════════════════════════════════════════════════ -->
+
+<!-- PM SLIDE 1: Title -->
+<div class="slide-wrapper active" data-slide="0" tabindex="-1">
+  <div class="slide-section title-slide">
+    <div class="slide-main">
+      <div class="title-label bullet" style="animation-delay: 0.1s">Travly &times; Arbisoft &mdash; April 2026</div>
+      <h1 class="title-hero bullet" style="animation-delay: 0.2s">We Stopped<br>Writing Code.</h1>
+      <p class="title-sub bullet" style="animation-delay: 0.35s">How a small engineering team permanently replaced manual development with AI agents &mdash; in 60 days, in production.</p>
+      <div class="title-meta bullet" style="animation-delay: 0.5s">
+        <span>Abdul Wahab</span>
+        <span class="dot"></span>
+        <span>Project Lead</span>
+        <span class="dot"></span>
+        <span>Arbisoft &times; Travly</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PM SLIDE 2: Where We Started -->
+<div class="slide-wrapper" tabindex="-1" data-slide="1">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Act 1 &mdash; Where We Started</span>A Good Team.<br>A Fragmented Stack.</h1>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.35s">
+          <div class="bullet-icon icon-coral ico-list"></div>
+          <div class="bullet-text"><strong>Standard delivery:</strong> Engineers reading tickets, searching the codebase, writing fixes, manually running tests, opening PRs, waiting for review. Good engineers. Slow process.</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.45s">
+          <div class="bullet-icon icon-navy ico-wrench"></div>
+          <div class="bullet-text"><strong>Scattered AI tools:</strong> The team was running a mix of Cursor, ChatGPT, Gemini, and others. Every engineer had their own setup. No standard, no shared practice, nothing compounding over time.</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.55s">
+          <div class="bullet-icon icon-lime ico-target"></div>
+          <div class="bullet-text"><strong>A signal was already there:</strong> When we shipped the subscription feature, 40% of the code had been written through Claude via Cursor. We just hadn&rsquo;t connected the dots yet.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PM SLIDE 4: The Decision -->
+<div class="slide-wrapper" tabindex="-1" data-slide="2">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Act 2 &mdash; The Alignment</span>The Mandate Matched<br>the Momentum.</h1>
+      <div class="ceo-quote bullet" style="animation-delay: 0.3s">
+        <p>&ldquo;Have you actually run Claude Code on a real task &mdash; one that takes more than a minute? Not a suggestion you type out. Something that takes control of the terminal, opens files across the codebase, runs commands, writes and tests code, and delivers a working result while you supervise.&rdquo;</p>
+      </div>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.45s">
+          <div class="bullet-icon icon-coral ico-fire"></div>
+          <div class="bullet-text"><strong>Already proven:</strong> The experiments had already spoken: 40% of the subscription feature had been built through Claude &mdash; not by plan, just because it worked. We&rsquo;d already done enough experimenting to know the direction.</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.55s">
+          <div class="bullet-icon icon-navy ico-arrow"></div>
+          <div class="bullet-text"><strong>The decision:</strong> When Mayur shared his expectation, we didn&rsquo;t debate it. We took what we&rsquo;d proven, combined it with his direction, and made the call: full agentic workflow, across every repo, for every engineer, starting now.</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.65s">
+          <div class="bullet-icon icon-lime ico-target"></div>
+          <div class="bullet-text"><strong>What that shift meant:</strong> Stop using AI as a smarter autocomplete. Move to agents that take over execution &mdash; reading tickets, writing code, running tests, opening PRs &mdash; while engineers supervise and steer.</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.75s">
+          <div class="bullet-icon icon-periwinkle ico-check"></div>
+          <div class="bullet-text"><strong>The operating model:</strong> That&rsquo;s the model we committed to. Not a pilot. Not a trial. The permanent way this team builds software.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-section screenshot-section" data-ss="1"><div class="screenshot-card"><img src="../slide 3/1b.png" alt="Mayur asking about Claude Code usage"></div></div>
+  <div class="slide-section screenshot-section" data-ss="2"><div class="screenshot-card"><img src="../slide 3/image (2).png" alt="Pipeline sync performance report"></div></div>
+  <div class="slide-section screenshot-section" data-ss="3"><div class="screenshot-card"><img src="../slide 3/image (3).png" alt="Autonomous Sentry agent results"></div></div>
+  <div class="slide-section screenshot-section" data-ss="4"><div class="screenshot-card"><img src="../slide 3/image (4).png" alt="New Claude Code skills for backend"></div></div>
+  <div class="slide-section screenshot-section" data-ss="5"><div class="screenshot-card"><img src="../slide 3/image (5).png" alt="Claude Code setup across repos"></div></div>
+  <div class="slide-section screenshot-section" data-ss="6"><div class="screenshot-card"><img src="../slide 3/1a.png" alt="Mayur feedback on staging build"></div></div>
+</div>
+
+<!-- PM SLIDE 5: Timeline -->
+<div class="slide-wrapper" tabindex="-1" data-slide="3">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Act 3 &mdash; The Transformation</span>60 Days.<br>Permanent Shift.</h1>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.35s">
+          <div class="bullet-icon icon-coral ico-arrow"></div>
+          <div class="bullet-text"><strong>Early Feb:</strong> Mandate received. Clean break from all other AI tools. Claude Code deployed across every repo.</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.45s">
+          <div class="bullet-icon icon-navy ico-wrench"></div>
+          <div class="bullet-text"><strong>Feb &mdash; Mar:</strong> Built the agent architecture &mdash; 5 specialised agents running concurrently. Authored CLAUDE.md instruction files. Built custom skills for all three repos. Designed for permanent production use.</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.55s">
+          <div class="bullet-icon icon-lime ico-check"></div>
+          <div class="bullet-text"><strong>Mar 17:</strong> Fully live. The complete milestone workflow &mdash; Figma to Jira ticket to implementation to tests to code review to merged PR &mdash; running without an engineer hand-holding every step.</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.65s">
+          <div class="bullet-icon icon-periwinkle ico-target"></div>
+          <div class="bullet-text"><strong>Today:</strong> 5 people on the team. Each one operating with a team of agents behind them. This is the permanent operating model.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PM SLIDE 6: What We Built -->
+<div class="slide-wrapper" tabindex="-1" data-slide="4">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Act 3 &mdash; The Infrastructure</span>What We Built<br>to Make It Work</h1>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.35s">
+          <div class="bullet-icon icon-coral ico-agent"></div>
+          <div class="bullet-text"><strong>Agent Architecture:</strong> 5 specialised agents in production &mdash; Solution Architect, Developer, Test Engineer, Code Reviewer, SQL Optimizer. Each runs concurrently via Claude Code Agent Teams.</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.45s">
+          <div class="bullet-icon icon-navy ico-doc"></div>
+          <div class="bullet-text"><strong>CLAUDE.md Files:</strong> Persistent instruction files at the root of every repo. Every agent reads these first &mdash; stack context, conventions, security rules, quality standards. Encoded and enforced automatically.</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.55s">
+          <div class="bullet-icon icon-lime ico-gear"></div>
+          <div class="bullet-text"><strong>Custom Skills:</strong> Reusable agent workflows &mdash; debug-jira, sentry-resolver, crashlytics-pipeline, epic-resolver. Each is version-controlled, built in under an hour.</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.65s">
+          <div class="bullet-icon icon-periwinkle ico-plug"></div>
+          <div class="bullet-text"><strong>MCP Integrations:</strong> Jira, GitHub, Sentry, Crashlytics, Mixpanel, Figma, AWS. Agents read tickets, query databases, fetch errors, check analytics, and verify fixes end-to-end.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PM SLIDE 7: How We Operate -->
+<div class="slide-wrapper" tabindex="-1" data-slide="5">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Act 4 &mdash; The New Normal</span>Engineers Direct.<br>Agents Execute.</h1>
+      <div class="compare-grid bullet" style="animation-delay: 0.3s">
+        <div class="compare-panel compare-before">
+          <div class="compare-label compare-label--muted">Before</div>
+          <ul>
+            <li>Engineer reads ticket, hunts for relevant code</li>
+            <li>Debugs, implements, manually writes tests</li>
+            <li>Runs checks, fixes failures, creates branch</li>
+            <li>Opens PR, waits for a teammate to review</li>
+            <li>One thing at a time &mdash; sequentially</li>
+          </ul>
+        </div>
+        <div class="compare-panel compare-after">
+          <div class="compare-label compare-label--green">Now</div>
+          <ul>
+            <li><strong>Engineer points Claude at the ticket</strong></li>
+            <li>Agents diagnose, implement, test, verify</li>
+            <li>PR opened &mdash; code review already posted on GitHub</li>
+            <li>Engineer reviews output, approves, merges</li>
+            <li><strong>Multiple tickets in parallel</strong> &mdash; no bottlenecks</li>
+          </ul>
+        </div>
+      </div>
+      <div class="flow bullet" style="animation-delay: 0.5s; margin-top: 28px;">
+        <span class="flow-step">Figma / Jira</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Diagnose</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Implement</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Tests</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Code Review</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Merged PR</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PM SLIDE 8: Scrum Is Dead -->
+<div class="slide-wrapper" tabindex="-1" data-slide="6">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Act 4 &mdash; The Bigger Shift</span>Scrum Is Dead.<br>So Are Story Points.</h1>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.35s">
+          <div class="bullet-icon icon-coral ico-arrow"></div>
+          <div class="bullet-text"><strong>Everything happens simultaneously:</strong> Design, development, and research are no longer sequential phases. A feature can be prototyped and shipped to review in the same session. Sprint cadences assume work takes time &mdash; it increasingly doesn&rsquo;t.</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.45s">
+          <div class="bullet-icon icon-navy ico-chart"></div>
+          <div class="bullet-text"><strong>Story point estimation is out:</strong> Estimation existed to manage scarcity of engineering time. When a month of dev work can happen in a single day, velocity charts are measuring the wrong thing.</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.55s">
+          <div class="bullet-icon icon-lime ico-refresh"></div>
+          <div class="bullet-text"><strong>Wrong bets are now cheap:</strong> Prototypes replace documents, demos replace stand-ups, &ldquo;side quests&rdquo; replace multi-month roadmaps. The cost of trying dropped to near zero &mdash; so the cost of not trying is now the real risk.</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.65s">
+          <div class="bullet-icon icon-periwinkle ico-target"></div>
+          <div class="bullet-text"><strong>The lead&rsquo;s role shifts:</strong> From controlling timelines to identifying what actually matters and moving fast. The constraint is no longer engineering capacity &mdash; it&rsquo;s judgment, direction, and clarity.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PM SLIDE 9: The Output -->
+<div class="slide-wrapper" tabindex="-1" data-slide="7">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Act 5 &mdash; The Proof</span>What This Team<br>Ships Now</h1>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.35s">
+          <div class="bullet-icon icon-coral ico-rocket"></div>
+          <div class="bullet-text"><strong>43 PRs</strong> in a single 2-week sprint</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.4s">
+          <div class="bullet-icon icon-navy ico-wrench"></div>
+          <div class="bullet-text"><strong>80 Production bugs</strong> resolved autonomously</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.45s">
+          <div class="bullet-icon icon-lime ico-clock"></div>
+          <div class="bullet-text"><strong>9 Jira tickets</strong> to reviewed PRs in 58 minutes</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.5s">
+          <div class="bullet-icon icon-periwinkle ico-chart"></div>
+          <div class="bullet-text"><strong>60K+ Error events</strong> eliminated</div>
+        </div>
+      </div>
+      <div class="tip-box bullet" style="animation-delay: 0.6s">
+        &ldquo;We rebuilt the entire database architecture and integrated a new hotel supplier (Agoda) to near-checkout in 5&ndash;6 days. The same scope, done manually, would have taken months.&rdquo;
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PM SLIDE 10: The Team -->
+<div class="slide-wrapper" tabindex="-1" data-slide="8">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Act 5 &mdash; The Team</span>5 People. Each With<br>a Team of Agents.</h1>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.35s">
+          <div class="bullet-icon icon-coral ico-agent"></div>
+          <div class="bullet-text"><strong>Core team:</strong> 1 Backend Engineer &middot; 1 Frontend Engineer &middot; 1 Apps Lead &middot; 1 QA &middot; 1 PM. All with Claude memberships. Every person operates through agents &mdash; not alongside them.</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.45s">
+          <div class="bullet-icon icon-navy ico-chart"></div>
+          <div class="bullet-text"><strong>Punching above its weight:</strong> The output in velocity, quality, and coverage would require a significantly larger team to replicate through manual development.</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.55s">
+          <div class="bullet-icon icon-lime ico-refresh"></div>
+          <div class="bullet-text"><strong>Self-improving model:</strong> Every failure teaches the system &mdash; custom skills get smarter, agent workflows get tighter. The longer we run it, the wider the gap grows.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PM SLIDE 11: New North Star -->
+<div class="slide-wrapper" tabindex="-1" data-slide="9">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Act 5 &mdash; How We Measure Now</span>New North Star.<br>New Standard.</h1>
+      <div class="tip-box bullet" style="animation-delay: 0.3s; margin-bottom: 28px;">
+        &ldquo;What proportion of feature development and production-ready output is being driven through AI agents &mdash; where the team provides direction, judgment, and context, and agents handle execution.&rdquo;
+      </div>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.45s">
+          <div class="bullet-icon icon-coral ico-fire"></div>
+          <div class="bullet-text"><strong>Tickets closed is retired:</strong> A team member shipping manually what an agent could have produced isn&rsquo;t demonstrating effort &mdash; it&rsquo;s a signal the transition hasn&rsquo;t happened.</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.55s">
+          <div class="bullet-icon icon-lime ico-target"></div>
+          <div class="bullet-text"><strong>What we look for:</strong> Are agents running execution? Is the person orchestrating quality &mdash; directing, reviewing, steering &mdash; not typing? Output velocity, coverage, and consistency are the evidence.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PM SLIDE 12: PM Stack -->
+<div class="slide-wrapper" tabindex="-1" data-slide="10">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Personal Insight &mdash; For PMs &amp; Leads</span>The Noise Becomes<br>the Documentation.</h1>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.35s">
+          <div class="bullet-icon icon-coral ico-plug"></div>
+          <div class="bullet-text"><strong>Connect your real stack:</strong> Slack, Jira, Confluence, Google Calendar, Mixpanel, Figma via MCP. Your meetings, threads, and data are no longer separate from your thinking &mdash; they&rsquo;re live context agents can read and act on.</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.45s">
+          <div class="bullet-icon icon-navy ico-refresh"></div>
+          <div class="bullet-text"><strong>Noise into structure:</strong> Messy Slack threads, half-finished meeting notes, scattered decisions &mdash; a multi-agent prompt runs Intake, Scope, UX, Tech, Delivery, Critic, Analytics, one agent at a time.</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.55s">
+          <div class="bullet-icon icon-lime ico-check"></div>
+          <div class="bullet-text"><strong>Stage-gated control:</strong> Each agent presents its output, stops, and asks for your approval before the next runs. You can revise, skip, or redirect at any point. The PM doesn&rsquo;t disappear &mdash; the admin does.</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.65s">
+          <div class="bullet-icon icon-periwinkle ico-package"></div>
+          <div class="bullet-text"><strong>Output:</strong> Jira-ready epics, user flows, delivery plan, success metrics, analytics tracking plan &mdash; all in one pass, sourced from your actual context. Decision-ready.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Child slide: screenshot 1 -->
+  <div class="slide-section">
+    <div class="slide-main" style="display:flex; align-items:center; justify-content:center;">
+      <img src="image (1).png" alt="Screenshot 1" class="bullet" style="animation-delay: 0.1s; max-width: 70%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12);">
+    </div>
+  </div>
+
+  <!-- Child slide: screenshot 2 -->
+  <div class="slide-section">
+    <div class="slide-main" style="display:flex; align-items:center; justify-content:center;">
+      <img src="image (2).png" alt="Screenshot 2" class="bullet" style="animation-delay: 0.1s; max-width: 70%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12);">
+    </div>
+  </div>
+
+  <!-- Child slide: screenshot 3 -->
+  <div class="slide-section">
+    <div class="slide-main" style="display:flex; align-items:center; justify-content:center;">
+      <img src="image (3).png" alt="Screenshot 3" class="bullet" style="animation-delay: 0.1s; max-width: 70%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12);">
+    </div>
+  </div>
+
+  <!-- Child slide: screenshot 4 -->
+  <div class="slide-section">
+    <div class="slide-main" style="display:flex; align-items:center; justify-content:center;">
+      <img src="image (4).png" alt="Screenshot 4" class="bullet" style="animation-delay: 0.1s; max-width: 70%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12);">
+    </div>
+  </div>
+
+  <!-- Child slide: screenshot 5 -->
+  <div class="slide-section">
+    <div class="slide-main" style="display:flex; align-items:center; justify-content:center;">
+      <img src="image (5).png" alt="Screenshot 5" class="bullet" style="animation-delay: 0.1s; max-width: 70%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12);">
+    </div>
+  </div>
+
+  <!-- Child slide: screenshot 6 -->
+  <div class="slide-section">
+    <div class="slide-main" style="display:flex; align-items:center; justify-content:center;">
+      <img src="image (6).png" alt="Screenshot 6" class="bullet" style="animation-delay: 0.1s; max-width: 70%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12);">
+    </div>
+  </div>
+</div>
+
+<!-- PM SLIDE 13: PM as Builder -->
+<div class="slide-wrapper" tabindex="-1" data-slide="11">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">The New PM</span>The PM Is Now<br>Part of the Build.</h1>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.35s">
+          <div class="bullet-icon icon-coral ico-search"></div>
+          <div class="bullet-text"><strong>Research-to-spec in a single session:</strong> The PM defines the feature, researches edge cases, and produces a working spec &mdash; with Claude as a thought partner pulling in Mixpanel data, Jira history, and Figma context simultaneously.</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.45s">
+          <div class="bullet-icon icon-navy ico-terminal"></div>
+          <div class="bullet-text"><strong>PMs now do actual frontend development:</strong> Claude Code builds the UI from the spec. The PM consumes backend APIs, runs the feature locally, tests the real experience &mdash; not a prototype, not a mockup. A working build.</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.55s">
+          <div class="bullet-icon icon-lime ico-refresh"></div>
+          <div class="bullet-text"><strong>Local to dev to architecture discussion:</strong> Push to the dev environment, walk through the implementation with engineers. The PM arrives with a working build and an informed opinion &mdash; not a requirements doc.</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.65s">
+          <div class="bullet-icon icon-periwinkle ico-rocket"></div>
+          <div class="bullet-text"><strong>The direction is clear:</strong> The gap between product thinking and product building is closing fast. The PMs who close it themselves will ship at a different speed than those who don&rsquo;t.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Child slide: bookings before -->
+  <div class="slide-section">
+    <div class="slide-main" style="display:flex; align-items:center; justify-content:center;">
+      <img src="pm-bookings-before.png" alt="Bookings page before" class="bullet" style="animation-delay: 0.1s; max-width: 70%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12);">
+    </div>
+  </div>
+
+  <!-- Child slide: bookings after -->
+  <div class="slide-section">
+    <div class="slide-main" style="display:flex; align-items:center; justify-content:center;">
+      <img src="pm-bookings-after.png" alt="Bookings page after" class="bullet" style="animation-delay: 0.1s; max-width: 70%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.12);">
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- AI PRESENTATION — Saleem Latif (Slides 13-21)          -->
+<!-- ═══════════════════════════════════════════════════════ -->
+
+<!-- AI SLIDE 1: Title -->
+<div class="slide-wrapper" data-slide="12" tabindex="-1">
+  <div class="slide-section title-slide">
+    <div class="slide-main">
+      <div class="title-label bullet" style="animation-delay: 0.1s">Backend Engineering &mdash; March 24 to April 3, 2026</div>
+      <h1 class="title-hero bullet" style="animation-delay: 0.2s">How AI Agents Turned<br>a Small Team Into<br>an Engineering Army</h1>
+      <p class="title-sub bullet" style="animation-delay: 0.35s">Backend Engineering &mdash; March 24 to April 3, 2026</p>
+      <div class="title-meta bullet" style="animation-delay: 0.5s">
+        <span>Saleem Latif</span>
+        <span class="dot"></span>
+        <span>Travly Backend</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AI SLIDE 2: Stats Hook -->
+<div class="slide-wrapper" tabindex="-1" data-slide="13">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">The Numbers</span>What Does a 2-Week<br>Sprint Look Like?</h1>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.3s">
+          <div class="bullet-icon icon-coral ico-rocket"></div>
+          <div class="bullet-text"><strong>43</strong> pull requests created</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.35s">
+          <div class="bullet-icon icon-navy ico-check"></div>
+          <div class="bullet-text"><strong>40</strong> merged to production</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.4s">
+          <div class="bullet-icon icon-lime ico-wrench"></div>
+          <div class="bullet-text"><strong>80</strong> production bugs resolved</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.45s">
+          <div class="bullet-icon icon-periwinkle ico-terminal"></div>
+          <div class="bullet-text"><strong>322</strong> tests written &amp; passing</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.5s">
+          <div class="bullet-icon icon-coral ico-fire"></div>
+          <div class="bullet-text"><strong>60K+</strong> error events eliminated</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Grid Section -->
+  <div class="slide-section" style="display:flex;align-items:center;justify-content:center;width:100%;height:100vh;scroll-snap-align:start;scroll-snap-stop:always;flex-shrink:0;">
+    <div class="slide-main">
+      <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:stretch;max-width:1100px;width:100%;margin:0 auto;">
+        <div style="background:rgba(20,35,55,0.7);border:1px solid rgba(70,100,140,0.25);border-top:3px solid #E8967D;border-radius:16px;padding:28px 32px;text-align:center;flex:1;min-width:150px;">
+          <div style="font-size:clamp(36px,4vw,56px);font-weight:800;background:linear-gradient(135deg,#E8967D,#d4a574);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;">43</div>
+          <div style="color:#8899AA;font-size:14px;margin-top:8px;">pull requests created</div>
+        </div>
+        <div style="background:rgba(20,35,55,0.7);border:1px solid rgba(70,100,140,0.25);border-top:3px solid #E8967D;border-radius:16px;padding:28px 32px;text-align:center;flex:1;min-width:150px;">
+          <div style="font-size:clamp(36px,4vw,56px);font-weight:800;background:linear-gradient(135deg,#E8967D,#d4a574);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;">40</div>
+          <div style="color:#8899AA;font-size:14px;margin-top:8px;">merged to production</div>
+        </div>
+        <div style="background:rgba(20,35,55,0.7);border:1px solid rgba(70,100,140,0.25);border-top:3px solid #E8967D;border-radius:16px;padding:28px 32px;text-align:center;flex:1;min-width:150px;">
+          <div style="font-size:clamp(36px,4vw,56px);font-weight:800;background:linear-gradient(135deg,#E8967D,#d4a574);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;">80</div>
+          <div style="color:#8899AA;font-size:14px;margin-top:8px;">production bugs resolved</div>
+        </div>
+        <div style="background:rgba(20,35,55,0.7);border:1px solid rgba(70,100,140,0.25);border-top:3px solid #E8967D;border-radius:16px;padding:28px 32px;text-align:center;flex:1;min-width:150px;">
+          <div style="font-size:clamp(36px,4vw,56px);font-weight:800;background:linear-gradient(135deg,#E8967D,#d4a574);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;">322</div>
+          <div style="color:#8899AA;font-size:14px;margin-top:8px;">tests written &amp; passing</div>
+        </div>
+        <div style="background:rgba(20,35,55,0.7);border:1px solid rgba(70,100,140,0.25);border-top:3px solid #E8967D;border-radius:16px;padding:28px 32px;text-align:center;flex:1;min-width:150px;">
+          <div style="font-size:clamp(36px,4vw,56px);font-weight:800;background:linear-gradient(135deg,#E8967D,#d4a574);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;">60K+</div>
+          <div style="color:#8899AA;font-size:14px;margin-top:8px;">error events eliminated</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:36px;font-size:1.6em;font-weight:900;color:#E8967D;">One developer.</div>
+    </div>
+  </div>
+</div>
+
+<!-- AI SLIDE 3: The AI Engineering Team -->
+<div class="slide-wrapper" tabindex="-1" data-slide="14">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Agent Architecture</span>The AI<br>Engineering Team</h1>
+      <div class="flow bullet" style="animation-delay: 0.3s">
+        <span class="flow-step">Architect</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Developer</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Test Engineer</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Code Reviewer</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Sentry Agent</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">SQL Optimizer</span>
+      </div>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.4s">
+          <div class="bullet-icon icon-coral ico-fire"></div>
+          <div class="bullet-text"><strong>Security &amp; Quality:</strong> Security Scanner, PR Review Checklist, Code Review</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.45s">
+          <div class="bullet-icon icon-navy ico-gear"></div>
+          <div class="bullet-text"><strong>Database &amp; Scaffolding:</strong> Migration Generator, DB Explorer, Module Scaffolder, Service Refactorer</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.5s">
+          <div class="bullet-icon icon-lime ico-terminal"></div>
+          <div class="bullet-text"><strong>Testing &amp; Observability:</strong> Test Generator, Sentry Resolver, Repro Verifier, Logger Upgrader</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.55s">
+          <div class="bullet-icon icon-periwinkle ico-plug"></div>
+          <div class="bullet-text"><strong>Performance &amp; Integration:</strong> Cache Advisor, Provider Hardener, Jira Creator, AWS Explorer, API Versioner</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skill Grid Section -->
+  <div class="slide-section" style="display:flex;align-items:center;justify-content:center;width:100%;height:100vh;scroll-snap-align:start;scroll-snap-stop:always;flex-shrink:0;">
+    <div class="slide-main">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1100px;width:100%;margin:0 auto;">
+        <!-- Security -->
+        <div style="background:rgba(20,35,55,0.7);border:1px solid rgba(70,100,140,0.25);border-left:3px solid #ff4757;border-radius:12px;padding:16px;">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#8899AA;margin-bottom:10px;">Security</div>
+          <span style="display:inline-block;background:rgba(255,255,255,0.06);border-radius:6px;padding:4px 10px;font-size:13px;margin:3px;font-family:'SF Mono','Consolas',monospace;color:#D4DDE8;">Security Scanner</span>
+        </div>
+        <!-- Quality -->
+        <div style="background:rgba(20,35,55,0.7);border:1px solid rgba(70,100,140,0.25);border-left:3px solid #ffa502;border-radius:12px;padding:16px;">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#8899AA;margin-bottom:10px;">Quality</div>
+          <span style="display:inline-block;background:rgba(255,255,255,0.06);border-radius:6px;padding:4px 10px;font-size:13px;margin:3px;font-family:'SF Mono','Consolas',monospace;color:#D4DDE8;">PR Review Checklist</span>
+          <span style="display:inline-block;background:rgba(255,255,255,0.06);border-radius:6px;padding:4px 10px;font-size:13px;margin:3px;font-family:'SF Mono','Consolas',monospace;color:#D4DDE8;">Code Review</span>
+        </div>
+        <!-- Database -->
+        <div style="background:rgba(20,35,55,0.7);border:1px solid rgba(70,100,140,0.25);border-left:3px solid #3742fa;border-radius:12px;padding:16px;">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#8899AA;margin-bottom:10px;">Database</div>
+          <span style="display:inline-block;background:rgba(255,255,255,0.06);border-radius:6px;padding:4px 10px;font-size:13px;margin:3px;font-family:'SF Mono','Consolas',monospace;color:#D4DDE8;">Migration Generator</span>
+          <span style="display:inline-block;background:rgba(255,255,255,0.06);border-radius:6px;padding:4px 10px;font-size:13px;margin:3px;font-family:'SF Mono','Consolas',monospace;color:#D4DDE8;">DB Explorer</span>
+        </div>
+        <!-- Scaffolding -->
+        <div style="background:rgba(20,35,55,0.7);border:1px solid rgba(70,100,140,0.25);border-left:3px solid #00d2d3;border-radius:12px;padding:16px;">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#8899AA;margin-bottom:10px;">Scaffolding</div>
+          <span style="display:inline-block;background:rgba(255,255,255,0.06);border-radius:6px;padding:4px 10px;font-size:13px;margin:3px;font-family:'SF Mono','Consolas',monospace;color:#D4DDE8;">Module Scaffolder</span>
+          <span style="display:inline-block;background:rgba(255,255,255,0.06);border-radius:6px;padding:4px 10px;font-size:13px;margin:3px;font-family:'SF Mono','Consolas',monospace;color:#D4DDE8;">God Service Refactorer</span>
+        </div>
+        <!-- Testing -->
+        <div style="background:rgba(20,35,55,0.7);border:1px solid rgba(70,100,140,0.25);border-left:3px solid #00d26a;border-radius:12px;padding:16px;">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#8899AA;margin-bottom:10px;">Testing</div>
+          <span style="display:inline-block;background:rgba(255,255,255,0.06);border-radius:6px;padding:4px 10px;font-size:13px;margin:3px;font-family:'SF Mono','Consolas',monospace;color:#D4DDE8;">Test Generator</span>
+        </div>
+        <!-- Observability -->
+        <div style="background:rgba(20,35,55,0.7);border:1px solid rgba(70,100,140,0.25);border-left:3px solid #E8967D;border-radius:12px;padding:16px;">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#8899AA;margin-bottom:10px;">Observability</div>
+          <span style="display:inline-block;background:rgba(255,255,255,0.06);border-radius:6px;padding:4px 10px;font-size:13px;margin:3px;font-family:'SF Mono','Consolas',monospace;color:#D4DDE8;">Sentry Resolver</span>
+          <span style="display:inline-block;background:rgba(255,255,255,0.06);border-radius:6px;padding:4px 10px;font-size:13px;margin:3px;font-family:'SF Mono','Consolas',monospace;color:#D4DDE8;">Repro Verifier</span>
+          <span style="display:inline-block;background:rgba(255,255,255,0.06);border-radius:6px;padding:4px 10px;font-size:13px;margin:3px;font-family:'SF Mono','Consolas',monospace;color:#D4DDE8;">Logger Upgrader</span>
+        </div>
+        <!-- Performance -->
+        <div style="background:rgba(20,35,55,0.7);border:1px solid rgba(70,100,140,0.25);border-left:3px solid #ff6348;border-radius:12px;padding:16px;">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#8899AA;margin-bottom:10px;">Performance</div>
+          <span style="display:inline-block;background:rgba(255,255,255,0.06);border-radius:6px;padding:4px 10px;font-size:13px;margin:3px;font-family:'SF Mono','Consolas',monospace;color:#D4DDE8;">Cache Advisor</span>
+          <span style="display:inline-block;background:rgba(255,255,255,0.06);border-radius:6px;padding:4px 10px;font-size:13px;margin:3px;font-family:'SF Mono','Consolas',monospace;color:#D4DDE8;">Provider Hardener</span>
+        </div>
+        <!-- Integration -->
+        <div style="background:rgba(20,35,55,0.7);border:1px solid rgba(70,100,140,0.25);border-left:3px solid #a29bfe;border-radius:12px;padding:16px;">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#8899AA;margin-bottom:10px;">Integration</div>
+          <span style="display:inline-block;background:rgba(255,255,255,0.06);border-radius:6px;padding:4px 10px;font-size:13px;margin:3px;font-family:'SF Mono','Consolas',monospace;color:#D4DDE8;">Jira Creator</span>
+          <span style="display:inline-block;background:rgba(255,255,255,0.06);border-radius:6px;padding:4px 10px;font-size:13px;margin:3px;font-family:'SF Mono','Consolas',monospace;color:#D4DDE8;">AWS Explorer</span>
+          <span style="display:inline-block;background:rgba(255,255,255,0.06);border-radius:6px;padding:4px 10px;font-size:13px;margin:3px;font-family:'SF Mono','Consolas',monospace;color:#D4DDE8;">API Versioner</span>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:28px;font-style:italic;color:#8899AA;font-size:15px;">Each skill is a markdown file &mdash; version-controlled, reviewable, built in ~1 hour</div>
+    </div>
+  </div>
+</div>
+
+<!-- AI SLIDE 4: Sentry Agent -->
+<div class="slide-wrapper" tabindex="-1" data-slide="15">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Sentry Agent</span>From Error to Fix &mdash;<br>No Human Involved</h1>
+      <div class="flow bullet" style="animation-delay: 0.3s">
+        <span class="flow-step">Sentry Error</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Classify</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">JIRA Ticket</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Parallel Fix</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Verify + Review</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Approved PR</span>
+      </div>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.4s">
+          <div class="bullet-icon icon-coral ico-search"></div>
+          <div class="bullet-text"><strong>Fetch &amp; Analyze:</strong> Sentry MCP fetches stacktrace, culprit, tags, frequency. Classifies: error, N+1, slow query, timeout, null check.</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.5s">
+          <div class="bullet-icon icon-navy ico-wrench"></div>
+          <div class="bullet-text"><strong>Trace &amp; Fix:</strong> Traces code path (Controller to service to repository to shared modules). Fixes in isolated worktree branch. Validates with typescript + lint + jest.</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.6s">
+          <div class="bullet-icon icon-lime ico-list"></div>
+          <div class="bullet-text"><strong>Real examples:</strong> TRAVLY-BACKEND-STAGE-53: TypeError: Cannot read properties of undefined (reading &lsquo;userId&rsquo;) &middot; STAGE-4W: N+1 Query: 50 repeated Redis calls &middot; PROD-7R: ConnectionResetError on Ratehawk API</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sentry Agent: Resolver Steps + Error Cards -->
+  <div class="slide-section" style="display:flex;align-items:center;justify-content:center;width:100%;height:100vh;scroll-snap-align:start;scroll-snap-stop:always;flex-shrink:0;">
+    <div class="slide-main">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1100px;width:100%;margin:0 auto;">
+        <!-- LEFT: Resolver Steps -->
+        <div style="background:rgba(20,35,55,0.7);border:1px solid rgba(70,100,140,0.25);border-radius:16px;padding:24px 28px;">
+          <div style="font-size:13px;color:#00d2d3;font-weight:600;margin-bottom:18px;font-family:'SF Mono','Consolas',monospace;">sentry-issue-resolver &mdash; per-issue flow</div>
+          <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:16px;">
+            <div style="width:26px;height:26px;min-width:26px;border-radius:50%;background:#E8967D;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;">1</div>
+            <div><div style="color:#D4DDE8;font-weight:700;font-size:15px;">Fetch Issue</div><div style="color:#8899AA;font-size:13px;margin-top:2px;">Sentry MCP &rarr; stacktrace, culprit, tags, frequency</div></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:16px;">
+            <div style="width:26px;height:26px;min-width:26px;border-radius:50%;background:#E8967D;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;">2</div>
+            <div><div style="color:#D4DDE8;font-weight:700;font-size:15px;">Analyze Root Cause</div><div style="color:#8899AA;font-size:13px;margin-top:2px;">Classify: error, N+1, slow query, timeout, null check</div></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:16px;">
+            <div style="width:26px;height:26px;min-width:26px;border-radius:50%;background:#E8967D;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;">3</div>
+            <div><div style="color:#D4DDE8;font-weight:700;font-size:15px;">Trace Code Path</div><div style="color:#8899AA;font-size:13px;margin-top:2px;">Controller &rarr; service &rarr; repository &rarr; shared modules</div></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:16px;">
+            <div style="width:26px;height:26px;min-width:26px;border-radius:50%;background:#E8967D;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;">4</div>
+            <div><div style="color:#D4DDE8;font-weight:700;font-size:15px;">Fix in Worktree</div><div style="color:#8899AA;font-size:13px;margin-top:2px;">Isolated branch + worktree-test-env.sh</div></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:16px;">
+            <div style="width:26px;height:26px;min-width:26px;border-radius:50%;background:#E8967D;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;">5</div>
+            <div><div style="color:#D4DDE8;font-weight:700;font-size:15px;">Validate</div><div style="color:#8899AA;font-size:13px;margin-top:2px;">yarn typescript + lint + jest</div></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:16px;">
+            <div style="width:26px;height:26px;min-width:26px;border-radius:50%;background:#E8967D;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;">6</div>
+            <div><div style="color:#D4DDE8;font-weight:700;font-size:15px;">PR + Review</div><div style="color:#8899AA;font-size:13px;margin-top:2px;">Commit referencing Sentry ID &rarr; code review skill</div></div>
+          </div>
+          <div style="margin-top:12px;font-style:italic;color:#8899AA;font-size:13px;">Fix &rarr; Re-verify &rarr; Re-review &mdash; max 3 rounds</div>
+        </div>
+        <!-- RIGHT: Sentry Error Cards -->
+        <div>
+          <div style="background:rgba(20,35,55,0.7);border:1px solid rgba(70,100,140,0.25);border-left:4px solid #ff4757;border-radius:14px;padding:16px 20px;margin-bottom:14px;">
+            <div style="font-weight:700;color:#ff4757;font-family:'SF Mono','Consolas',monospace;font-size:14px;">TRAVLY-BACKEND-STAGE-53</div>
+            <div style="color:#ffa502;font-family:'SF Mono','Consolas',monospace;font-size:13px;margin-top:6px;">TypeError: Cannot read properties of undefined (reading 'userId')</div>
+            <div style="display:flex;gap:16px;margin-top:8px;font-size:12px;color:#8899AA;">
+              <span>Culprit: <span style="color:#D4DDE8;font-weight:600;">POST /v2/payments/customer</span></span>
+              <span>Events: <span style="color:#D4DDE8;font-weight:600;">10</span></span>
+            </div>
+          </div>
+          <div style="background:rgba(20,35,55,0.7);border:1px solid rgba(70,100,140,0.25);border-left:4px solid #ff4757;border-radius:14px;padding:16px 20px;margin-bottom:14px;">
+            <div style="font-weight:700;color:#ff4757;font-family:'SF Mono','Consolas',monospace;font-size:14px;">TRAVLY-BACKEND-STAGE-4W</div>
+            <div style="color:#ffa502;font-family:'SF Mono','Consolas',monospace;font-size:13px;margin-top:6px;">N+1 Query: 50 repeated Redis calls in hotel search</div>
+            <div style="display:flex;gap:16px;margin-top:8px;font-size:12px;color:#8899AA;">
+              <span>Culprit: <span style="color:#D4DDE8;font-weight:600;">GET /v4/accommodations/search</span></span>
+              <span>Events: <span style="color:#D4DDE8;font-weight:600;">2,847</span></span>
+            </div>
+          </div>
+          <div style="background:rgba(20,35,55,0.7);border:1px solid rgba(70,100,140,0.25);border-left:4px solid #ff4757;border-radius:14px;padding:16px 20px;margin-bottom:14px;">
+            <div style="font-weight:700;color:#ff4757;font-family:'SF Mono','Consolas',monospace;font-size:14px;">TRAVLY-BACKEND-PROD-7R</div>
+            <div style="color:#ffa502;font-family:'SF Mono','Consolas',monospace;font-size:13px;margin-top:6px;">ConnectionResetError: socket hang up on Ratehawk API</div>
+            <div style="display:flex;gap:16px;margin-top:8px;font-size:12px;color:#8899AA;">
+              <span>Culprit: <span style="color:#D4DDE8;font-weight:600;">ratehawk-api.service.ts</span></span>
+              <span>Events: <span style="color:#D4DDE8;font-weight:600;">438</span></span>
+            </div>
+          </div>
+          <div style="text-align:center;margin-top:16px;font-size:16px;color:#D4DDE8;">
+            <span style="font-family:'SF Mono','Consolas',monospace;font-weight:700;color:#00d2d3;font-size:22px;">55</span> bugs fixed.
+            <span style="font-family:'SF Mono','Consolas',monospace;font-weight:700;color:#00d2d3;font-size:22px;">0</span> human keystrokes.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AI SLIDE 5: Worktree Isolation -->
+<div class="slide-wrapper" tabindex="-1" data-slide="16">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Parallel Execution</span>13 Fix Agents<br>Running Simultaneously</h1>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.35s">
+          <div class="bullet-icon icon-coral ico-branch"></div>
+          <div class="bullet-text"><strong>Worktree isolation:</strong> Each agent gets its own git worktree with unique ports. Port hashing via cksum, lsof conflict check, node_modules shared via symlink, mandatory cleanup kills orphan processes.</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.45s">
+          <div class="bullet-icon icon-navy ico-terminal"></div>
+          <div class="bullet-text"><strong>fix-sentry-53</strong> (core:5487, admin:6487)</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.5s">
+          <div class="bullet-icon icon-lime ico-terminal"></div>
+          <div class="bullet-text"><strong>fix-sentry-47</strong> (core:5231, admin:6231)</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.55s">
+          <div class="bullet-icon icon-periwinkle ico-terminal"></div>
+          <div class="bullet-text"><strong>fix-sentry-61</strong> (core:5892, admin:6892)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Terminal + Worktree Cards Section -->
+  <div class="slide-section" style="display:flex;align-items:center;justify-content:center;width:100%;height:100vh;scroll-snap-align:start;scroll-snap-stop:always;flex-shrink:0;">
+    <div class="slide-main">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1100px;width:100%;margin:0 auto;">
+        <!-- LEFT: Terminal Block -->
+        <div>
+          <div style="background:#0d1117;border:1px solid #30363d;border-radius:14px;overflow:hidden;">
+            <div style="background:rgba(20,35,55,0.8);padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #30363d;">
+              <div style="width:12px;height:12px;border-radius:50%;background:#ff4757;"></div>
+              <div style="width:12px;height:12px;border-radius:50%;background:#ffa502;"></div>
+              <div style="width:12px;height:12px;border-radius:50%;background:#00d26a;"></div>
+              <span style="color:#8899AA;font-size:12px;font-family:'SF Mono','Consolas',monospace;margin-left:8px;">worktree-test-env.sh</span>
+            </div>
+            <div style="padding:18px 22px;font-family:'SF Mono','Consolas',monospace;font-size:14px;line-height:1.7;color:#D4DDE8;">
+              <div><span style="color:#00d26a;">$</span> <span style="color:#D4DDE8;">bash scripts/worktree-test-env.sh fix-sentry-53</span></div>
+              <div style="margin-top:10px;color:#8899AA;">{</div>
+              <div>&nbsp;&nbsp;<span style="color:#8899AA;">"worktree_path":</span> <span style="color:#00d2d3;">".claude/worktrees/fix-sentry-53"</span>,</div>
+              <div>&nbsp;&nbsp;<span style="color:#8899AA;">"core_port":</span> <span style="color:#00d26a;">5487</span>,</div>
+              <div>&nbsp;&nbsp;<span style="color:#8899AA;">"admin_port":</span> <span style="color:#00d26a;">6487</span>,</div>
+              <div>&nbsp;&nbsp;<span style="color:#8899AA;">"node_modules":</span> <span style="color:#00d2d3;">"symlinked"</span>,</div>
+              <div>&nbsp;&nbsp;<span style="color:#8899AA;">"sentry":</span> <span style="color:#ffa502;">"disabled"</span>,</div>
+              <div>&nbsp;&nbsp;<span style="color:#8899AA;">"crons":</span> <span style="color:#ffa502;">"disabled"</span></div>
+              <div style="color:#8899AA;">}</div>
+            </div>
+          </div>
+          <div style="margin-top:16px;font-size:13px;color:#8899AA;line-height:1.8;">
+            <div><span style="color:#00d2d3;margin-right:8px;">&bull;</span>Port hashing: name &rarr; cksum % 1000 &rarr; core 5000-5999</div>
+            <div><span style="color:#00d2d3;margin-right:8px;">&bull;</span>lsof conflict check + retry (max 3)</div>
+            <div><span style="color:#00d2d3;margin-right:8px;">&bull;</span>node_modules shared via symlink</div>
+            <div><span style="color:#00d2d3;margin-right:8px;">&bull;</span>Mandatory cleanup kills orphan processes</div>
+          </div>
+        </div>
+        <!-- RIGHT: Worktree Cards -->
+        <div>
+          <div style="background:rgba(20,35,55,0.7);border:1px solid rgba(70,100,140,0.25);border-radius:14px;padding:18px 22px;text-align:center;position:relative;margin-bottom:14px;">
+            <div style="position:absolute;top:12px;right:14px;width:28px;height:28px;border-radius:50%;background:#E8967D;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;">A</div>
+            <div style="color:#00d2d3;font-family:'SF Mono','Consolas',monospace;font-weight:700;font-size:15px;">fix-sentry-53</div>
+            <div style="font-family:'SF Mono','Consolas',monospace;font-size:13px;margin-top:8px;"><span style="color:#8899AA;">core:</span> <span style="color:#00d26a;font-weight:700;">5487</span> &nbsp; <span style="color:#8899AA;">admin:</span> <span style="color:#00d26a;font-weight:700;">6487</span></div>
+            <div style="color:#8899AA;font-size:12px;margin-top:6px;">JWT token fix &mdash; payments</div>
+          </div>
+          <div style="background:rgba(20,35,55,0.7);border:1px solid rgba(70,100,140,0.25);border-radius:14px;padding:18px 22px;text-align:center;position:relative;margin-bottom:14px;">
+            <div style="position:absolute;top:12px;right:14px;width:28px;height:28px;border-radius:50%;background:#E8967D;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;">B</div>
+            <div style="color:#00d2d3;font-family:'SF Mono','Consolas',monospace;font-weight:700;font-size:15px;">fix-sentry-47</div>
+            <div style="font-family:'SF Mono','Consolas',monospace;font-size:13px;margin-top:8px;"><span style="color:#8899AA;">core:</span> <span style="color:#00d26a;font-weight:700;">5231</span> &nbsp; <span style="color:#8899AA;">admin:</span> <span style="color:#00d26a;font-weight:700;">6231</span></div>
+            <div style="color:#8899AA;font-size:12px;margin-top:6px;">N+1 query &mdash; hotel search</div>
+          </div>
+          <div style="background:rgba(20,35,55,0.7);border:1px solid rgba(70,100,140,0.25);border-radius:14px;padding:18px 22px;text-align:center;position:relative;margin-bottom:14px;">
+            <div style="position:absolute;top:12px;right:14px;width:28px;height:28px;border-radius:50%;background:#E8967D;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;">C</div>
+            <div style="color:#00d2d3;font-family:'SF Mono','Consolas',monospace;font-weight:700;font-size:15px;">fix-sentry-61</div>
+            <div style="font-family:'SF Mono','Consolas',monospace;font-size:13px;margin-top:8px;"><span style="color:#8899AA;">core:</span> <span style="color:#00d26a;font-weight:700;">5892</span> &nbsp; <span style="color:#8899AA;">admin:</span> <span style="color:#00d26a;font-weight:700;">6892</span></div>
+            <div style="color:#8899AA;font-size:12px;margin-top:6px;">Connection timeout &mdash; ratehawk</div>
+          </div>
+          <div style="text-align:center;color:#8899AA;font-size:13px;margin-top:8px;">Each agent gets its own codebase copy, unique ports, isolated environment</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AI SLIDE 6: Verify -->
+<div class="slide-wrapper" tabindex="-1" data-slide="17">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Sentry Repro Verifier</span>Trust, But Verify &mdash;<br>Automatically</h1>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.35s">
+          <div class="bullet-icon icon-coral ico-fire"></div>
+          <div class="bullet-text"><strong>Before (main branch):</strong> curl POST returns 500 Internal server error &mdash; TypeError: Cannot read properties of undefined (reading &lsquo;userId&rsquo;)</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.45s">
+          <div class="bullet-icon icon-lime ico-check"></div>
+          <div class="bullet-text"><strong>After (fix branch):</strong> Same curl returns 401 Unauthorized &mdash; &ldquo;Invalid token payload&rdquo; &mdash; Guard rejects the token before it reaches the service layer.</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.55s">
+          <div class="bullet-icon icon-navy ico-doc"></div>
+          <div class="bullet-text"><strong>PR comment:</strong> Claude posts PR comment with verification results + 16 unit tests passing.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Before/After Terminal Comparison + Chat Bubble -->
+  <div class="slide-section" style="display:flex;align-items:center;justify-content:center;width:100%;height:100vh;scroll-snap-align:start;scroll-snap-stop:always;flex-shrink:0;">
+    <div class="slide-main">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1100px;width:100%;margin:0 auto;">
+        <!-- LEFT: Before -->
+        <div style="background:rgba(20,35,55,0.7);border:2px solid #ff4757;border-radius:14px;padding:22px;">
+          <div style="color:#ff4757;font-weight:700;font-size:16px;margin-bottom:14px;">&#10007; Before (main branch)</div>
+          <div style="font-family:'SF Mono','Consolas',monospace;font-size:13px;line-height:1.7;color:#D4DDE8;">
+            <div>$ curl -X POST localhost:5487/v2/payments/customer \</div>
+            <div>&nbsp;&nbsp;-H "Authorization: Bearer &lt;legacy-jwt&gt;"</div>
+            <div style="margin-top:10px;color:#ff4757;">{"statusCode":500,"message":"Internal server error"}</div>
+            <div style="color:#ff4757;">[Nest] ERROR TypeError: Cannot read properties</div>
+            <div style="color:#ff4757;">&nbsp;&nbsp;of undefined (reading 'userId')</div>
+            <div style="color:#8899AA;">&nbsp;&nbsp;at PaymentsRepository.getUserCustomerId</div>
+            <div style="color:#8899AA;">&nbsp;&nbsp;at PaymentsService.getOrCreateCustomer</div>
+          </div>
+          <div style="text-align:center;margin-top:16px;">
+            <span style="background:rgba(255,71,87,0.15);color:#ff4757;padding:6px 18px;border-radius:20px;font-weight:700;font-family:'SF Mono','Consolas',monospace;font-size:13px;">500 &mdash; BUG REPRODUCED</span>
+          </div>
+        </div>
+        <!-- RIGHT: After -->
+        <div style="background:rgba(20,35,55,0.7);border:2px solid #00d26a;border-radius:14px;padding:22px;">
+          <div style="color:#00d26a;font-weight:700;font-size:16px;margin-bottom:14px;">&#10003; After (fix branch)</div>
+          <div style="font-family:'SF Mono','Consolas',monospace;font-size:13px;line-height:1.7;color:#D4DDE8;">
+            <div>$ curl -X POST localhost:5487/v2/payments/customer \</div>
+            <div>&nbsp;&nbsp;-H "Authorization: Bearer &lt;same-legacy-jwt&gt;"</div>
+            <div style="margin-top:10px;color:#00d26a;">{"message":"Invalid token payload",</div>
+            <div style="color:#00d26a;">&nbsp;"error":"Unauthorized","statusCode":401}</div>
+            <div style="margin-top:10px;color:#00d26a;">No payment-related errors found.</div>
+            <div style="color:#8899AA;">Guard rejects the token before it</div>
+            <div style="color:#8899AA;">reaches the service layer.</div>
+          </div>
+          <div style="text-align:center;margin-top:16px;">
+            <span style="background:rgba(0,210,106,0.15);color:#00d26a;padding:6px 18px;border-radius:20px;font-weight:700;font-family:'SF Mono','Consolas',monospace;font-size:13px;">401 &mdash; FIX VERIFIED</span>
+          </div>
+        </div>
+      </div>
+      <!-- Chat Bubble -->
+      <div style="display:flex;align-items:flex-start;gap:14px;max-width:1100px;width:100%;margin:24px auto 0;">
+        <div style="width:38px;height:38px;min-width:38px;border-radius:10px;background:linear-gradient(135deg,#d4a574,#c4956a);display:flex;align-items:center;justify-content:center;font-weight:700;color:#3a2a1a;font-size:16px;">C</div>
+        <div style="background:rgba(20,35,55,0.7);border:1px solid rgba(70,100,140,0.25);border-radius:14px;padding:16px 20px;flex:1;">
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#8899AA;margin-bottom:8px;">Claude &mdash; PR #783 comment</div>
+          <div style="color:#D4DDE8;font-size:14px;line-height:1.6;">
+            <strong>Local Reproduction &amp; Verification:</strong> Before: <code style="color:#00d2d3;font-family:'SF Mono','Consolas',monospace;background:rgba(0,210,211,0.1);padding:2px 6px;border-radius:4px;">500</code> on main. After: <code style="color:#00d2d3;font-family:'SF Mono','Consolas',monospace;background:rgba(0,210,211,0.1);padding:2px 6px;border-radius:4px;">401</code> on fix branch. Same curl, same token. 16 unit tests passing across 3 suites.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AI SLIDE 7: Skills Evolve -->
+<div class="slide-wrapper" tabindex="-1" data-slide="18">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Continuous Improvement</span>Skills Evolve<br>From Real Failures</h1>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.35s">
+          <div class="bullet-icon icon-coral ico-wrench"></div>
+          <div class="bullet-text"><strong>Port conflicts between parallel agents:</strong> Added lsof checks + auto retry (3 attempts)</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.4s">
+          <div class="bullet-icon icon-navy ico-fire"></div>
+          <div class="bullet-text"><strong>Process orphans after agent crashes:</strong> Mandatory cleanup step &mdash; kills processes on worktree ports</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.45s">
+          <div class="bullet-icon icon-lime ico-refresh"></div>
+          <div class="bullet-text"><strong>Review fixes broke the original fix:</strong> Added re-verification after each review round + cycle-stop</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.5s">
+          <div class="bullet-icon icon-periwinkle ico-search"></div>
+          <div class="bullet-text"><strong>Worktree mode not detected:</strong> Path detection for .claude/worktrees/ reads worktree .env</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.55s">
+          <div class="bullet-icon icon-coral ico-list"></div>
+          <div class="bullet-text"><strong>Same error patterns repeating:</strong> Built common-issue-patterns lookup table from real errors</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Evolution Table Section -->
+  <div class="slide-section" style="display:flex;align-items:center;justify-content:center;width:100%;height:100vh;scroll-snap-align:start;scroll-snap-stop:always;flex-shrink:0;">
+    <div class="slide-main" style="display:flex;flex-direction:column;align-items:center;">
+      <div style="background:rgba(20,35,55,0.7);border:1px solid rgba(70,100,140,0.25);border-radius:16px;padding:24px 28px;max-width:900px;width:100%;">
+        <table style="width:100%;border-collapse:collapse;font-size:15px;">
+          <thead>
+            <tr>
+              <th style="text-align:left;padding:12px 16px;color:#8899AA;font-size:12px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid rgba(70,100,140,0.3);font-weight:600;">Failure Encountered</th>
+              <th style="text-align:left;padding:12px 16px;color:#8899AA;font-size:12px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid rgba(70,100,140,0.3);font-weight:600;">Skill Improvement</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="padding:14px 16px;border-bottom:1px solid rgba(70,100,140,0.15);vertical-align:top;color:#ff4757;font-family:'SF Mono','Consolas',monospace;font-size:14px;">Port conflicts between parallel agents</td>
+              <td style="padding:14px 16px;border-bottom:1px solid rgba(70,100,140,0.15);vertical-align:top;color:#00d26a;">Added lsof checks + auto retry (3 attempts)</td>
+            </tr>
+            <tr>
+              <td style="padding:14px 16px;border-bottom:1px solid rgba(70,100,140,0.15);vertical-align:top;color:#ff4757;font-family:'SF Mono','Consolas',monospace;font-size:14px;">Process orphans after agent crashes</td>
+              <td style="padding:14px 16px;border-bottom:1px solid rgba(70,100,140,0.15);vertical-align:top;color:#00d26a;">Mandatory cleanup step &mdash; kills processes on worktree ports</td>
+            </tr>
+            <tr>
+              <td style="padding:14px 16px;border-bottom:1px solid rgba(70,100,140,0.15);vertical-align:top;color:#ff4757;font-family:'SF Mono','Consolas',monospace;font-size:14px;">Review fixes broke the original fix</td>
+              <td style="padding:14px 16px;border-bottom:1px solid rgba(70,100,140,0.15);vertical-align:top;color:#00d26a;">Added re-verification after each review round + cycle-stop</td>
+            </tr>
+            <tr>
+              <td style="padding:14px 16px;border-bottom:1px solid rgba(70,100,140,0.15);vertical-align:top;color:#ff4757;font-family:'SF Mono','Consolas',monospace;font-size:14px;">Worktree mode not detected</td>
+              <td style="padding:14px 16px;border-bottom:1px solid rgba(70,100,140,0.15);vertical-align:top;color:#00d26a;">Path detection for .claude/worktrees/ reads worktree .env</td>
+            </tr>
+            <tr>
+              <td style="padding:14px 16px;vertical-align:top;color:#ff4757;font-family:'SF Mono','Consolas',monospace;font-size:14px;">Same error patterns appearing repeatedly</td>
+              <td style="padding:14px 16px;vertical-align:top;color:#00d26a;">Built common-issue-patterns lookup table from real errors</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="text-align:center;margin-top:24px;font-style:italic;color:#8899AA;font-size:15px;max-width:900px;">Skills aren&rsquo;t static &mdash; they capture edge cases developers would forget, getting smarter with every run</div>
+    </div>
+  </div>
+</div>
+
+<!-- AI SLIDE 8: Developer vs AI -->
+<div class="slide-wrapper" tabindex="-1" data-slide="19">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">The Comparison</span>What AI Does That<br>Developers Won&rsquo;t</h1>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.35s">
+          <div class="bullet-icon icon-coral ico-list"></div>
+          <div class="bullet-text"><strong>Developer reality:</strong> Skips tests under deadline pressure. &ldquo;LGTM&rdquo; reviews when busy. Manual migrations, often not idempotent. 100+ Sentry errors ignored as &ldquo;noise.&rdquo; Security scan? &ldquo;We&rsquo;ll do it before launch.&rdquo;</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.45s">
+          <div class="bullet-icon icon-lime ico-agent"></div>
+          <div class="bullet-text"><strong>AI reality:</strong> 322 tests written without complaint. 10-category review on every PR. Flyway migrations with IF NOT EXISTS guards + rollback plans. 80 production bugs resolved autonomously. Security scanner on every PR. Same rigorous review at 3 AM as at 10 AM.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Side-by-Side Comparison Panels -->
+  <div class="slide-section" style="display:flex;align-items:center;justify-content:center;width:100%;height:100vh;scroll-snap-align:start;scroll-snap-stop:always;flex-shrink:0;">
+    <div class="slide-main">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1100px;width:100%;margin:0 auto;">
+        <!-- LEFT: Developer Reality -->
+        <div style="background:rgba(20,35,55,0.7);border:2px solid #ff4757;border-radius:14px;padding:24px;">
+          <div style="color:#ff4757;font-weight:700;font-size:17px;margin-bottom:18px;">&#10007; Developer Reality</div>
+          <div style="font-size:15px;color:#D4DDE8;line-height:1.6;">
+            <div style="padding:6px 0;display:flex;align-items:flex-start;gap:10px;"><span style="color:#ff4757;font-size:10px;margin-top:6px;">&#9679;</span> Skips tests under deadline pressure</div>
+            <div style="padding:6px 0;display:flex;align-items:flex-start;gap:10px;"><span style="color:#ff4757;font-size:10px;margin-top:6px;">&#9679;</span> &ldquo;LGTM&rdquo; reviews when reviewer is busy</div>
+            <div style="padding:6px 0;display:flex;align-items:flex-start;gap:10px;"><span style="color:#ff4757;font-size:10px;margin-top:6px;">&#9679;</span> Migrations done manually, often not idempotent</div>
+            <div style="padding:6px 0;display:flex;align-items:flex-start;gap:10px;"><span style="color:#ff4757;font-size:10px;margin-top:6px;">&#9679;</span> 100+ Sentry errors ignored as &ldquo;noise&rdquo;</div>
+            <div style="padding:6px 0;display:flex;align-items:flex-start;gap:10px;"><span style="color:#ff4757;font-size:10px;margin-top:6px;">&#9679;</span> Security scan? &ldquo;We&rsquo;ll do it before launch&rdquo;</div>
+            <div style="padding:6px 0;display:flex;align-items:flex-start;gap:10px;"><span style="color:#ff4757;font-size:10px;margin-top:6px;">&#9679;</span> Consistent code review quality impossible at scale</div>
+          </div>
+        </div>
+        <!-- RIGHT: AI Reality -->
+        <div style="background:rgba(20,35,55,0.7);border:2px solid #00d26a;border-radius:14px;padding:24px;">
+          <div style="color:#00d26a;font-weight:700;font-size:17px;margin-bottom:18px;">&#10003; AI Reality</div>
+          <div style="font-size:15px;color:#D4DDE8;line-height:1.6;">
+            <div style="padding:6px 0;display:flex;align-items:flex-start;gap:10px;"><span style="color:#00d26a;font-size:10px;margin-top:6px;">&#9679;</span> <span><span style="color:#D4DDE8;font-weight:700;">322 tests</span> written without complaint</span></div>
+            <div style="padding:6px 0;display:flex;align-items:flex-start;gap:10px;"><span style="color:#00d26a;font-size:10px;margin-top:6px;">&#9679;</span> <span><span style="color:#D4DDE8;font-weight:700;">10-category</span> review on every single PR</span></div>
+            <div style="padding:6px 0;display:flex;align-items:flex-start;gap:10px;"><span style="color:#00d26a;font-size:10px;margin-top:6px;">&#9679;</span> <span>Flyway migrations with <code style="font-family:'SF Mono','Consolas',monospace;color:#00d2d3;">IF NOT EXISTS</code> guards + rollback plans</span></div>
+            <div style="padding:6px 0;display:flex;align-items:flex-start;gap:10px;"><span style="color:#00d26a;font-size:10px;margin-top:6px;">&#9679;</span> <span><span style="color:#D4DDE8;font-weight:700;">80 production bugs</span> resolved autonomously</span></div>
+            <div style="padding:6px 0;display:flex;align-items:flex-start;gap:10px;"><span style="color:#00d26a;font-size:10px;margin-top:6px;">&#9679;</span> <span>Security scanner runs on <span style="color:#D4DDE8;font-weight:700;">every PR</span></span></div>
+            <div style="padding:6px 0;display:flex;align-items:flex-start;gap:10px;"><span style="color:#00d26a;font-size:10px;margin-top:6px;">&#9679;</span> Same rigorous review at 3 AM as at 10 AM</div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:28px;font-style:italic;color:#8899AA;font-size:15px;">AI doesn&rsquo;t get tired, doesn&rsquo;t cut corners, and never says &ldquo;we&rsquo;ll do it later&rdquo;</div>
+    </div>
+  </div>
+</div>
+
+<!-- AI SLIDE 9: Hotel Pipeline -->
+<div class="slide-wrapper" tabindex="-1" data-slide="20">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">AWS Explorer &middot; DB Explorer &middot; SQL Optimizer</span>Hotel Pipeline: From OOM<br>Crashes to Zero Restarts</h1>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.35s">
+          <div class="bullet-icon icon-coral ico-fire"></div>
+          <div class="bullet-text"><strong>Before (Apr 3):</strong> OOMKilled at 3Gi limit, death loop for 11+ hours, Phase 5 ran Typesense + Redis in parallel, peak memory 3,143 MB, 57 DB connections at peak.</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.45s">
+          <div class="bullet-icon icon-lime ico-check"></div>
+          <div class="bullet-text"><strong>After (Apr 5):</strong> 0 restarts/OOMKills, completed in 3h 31m, Phase 5 sequential + GC between steps, peak memory 901 MB (-71%), 38 DB connections (-33%).</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.55s">
+          <div class="bullet-icon icon-navy ico-search"></div>
+          <div class="bullet-text"><strong>How AI diagnosed:</strong> aws-explorer read CloudWatch metrics, pod logs, OOMKill events. db-explorer queried hp_sync_log: 26 failures, 17 rebuild retries. sql-query-optimizer analyzed Aurora CPU (94% peak), IOPS (100K writes).</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.65s">
+          <div class="bullet-icon icon-periwinkle ico-gear"></div>
+          <div class="bullet-text"><strong>Implementation:</strong> Sequential Phase 5, chunked Redis invalidation, periodic GC. Scale: 528K hotels &middot; 3.3M supplier records &middot; 499K Typesense docs.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Before/After Metrics + Diagnosis Steps -->
+  <div class="slide-section" style="display:flex;align-items:center;justify-content:center;width:100%;height:100vh;scroll-snap-align:start;scroll-snap-stop:always;flex-shrink:0;">
+    <div class="slide-main">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1100px;width:100%;margin:0 auto;">
+        <!-- LEFT: Before/After Panels -->
+        <div>
+          <!-- Before -->
+          <div style="background:rgba(20,35,55,0.7);border:2px solid #ff4757;border-radius:14px;padding:20px 22px;">
+            <div style="color:#ff4757;font-weight:700;font-size:16px;margin-bottom:14px;">&#10007; Before (Apr 3)</div>
+            <div style="font-size:14px;color:#D4DDE8;line-height:1.7;">
+              <div style="padding:4px 0;display:flex;align-items:flex-start;gap:10px;"><span style="color:#ff4757;font-size:10px;margin-top:6px;">&#9679;</span> OOMKilled at <span style="font-weight:700;">3Gi limit</span></div>
+              <div style="padding:4px 0;display:flex;align-items:flex-start;gap:10px;"><span style="color:#ff4757;font-size:10px;margin-top:6px;">&#9679;</span> Death loop for <span style="font-weight:700;">11+ hours</span></div>
+              <div style="padding:4px 0;display:flex;align-items:flex-start;gap:10px;"><span style="color:#ff4757;font-size:10px;margin-top:6px;">&#9679;</span> Phase 5 ran Typesense + Redis in parallel</div>
+              <div style="padding:4px 0;display:flex;align-items:flex-start;gap:10px;"><span style="color:#ff4757;font-size:10px;margin-top:6px;">&#9679;</span> Peak memory: <span style="font-weight:700;">3,143 MB</span></div>
+              <div style="padding:4px 0;display:flex;align-items:flex-start;gap:10px;"><span style="color:#ff4757;font-size:10px;margin-top:6px;">&#9679;</span> <span style="font-weight:700;">57</span> DB connections at peak</div>
+            </div>
+          </div>
+          <!-- After -->
+          <div style="background:rgba(20,35,55,0.7);border:2px solid #00d26a;border-radius:14px;padding:20px 22px;margin-top:16px;">
+            <div style="color:#00d26a;font-weight:700;font-size:16px;margin-bottom:14px;">&#10003; After (Apr 5)</div>
+            <div style="font-size:14px;color:#D4DDE8;line-height:1.7;">
+              <div style="padding:4px 0;display:flex;align-items:flex-start;gap:10px;"><span style="color:#00d26a;font-size:10px;margin-top:6px;">&#9679;</span> <span style="font-weight:700;">0 restarts</span>, 0 OOMKills</div>
+              <div style="padding:4px 0;display:flex;align-items:flex-start;gap:10px;"><span style="color:#00d26a;font-size:10px;margin-top:6px;">&#9679;</span> Completed in <span style="font-weight:700;">3h 31m</span></div>
+              <div style="padding:4px 0;display:flex;align-items:flex-start;gap:10px;"><span style="color:#00d26a;font-size:10px;margin-top:6px;">&#9679;</span> Phase 5 sequential + GC between steps</div>
+              <div style="padding:4px 0;display:flex;align-items:flex-start;gap:10px;"><span style="color:#00d26a;font-size:10px;margin-top:6px;">&#9679;</span> Peak memory: <span style="font-weight:700;">901 MB</span> <span style="color:#00d26a;font-size:13px;">(-71%)</span></div>
+              <div style="padding:4px 0;display:flex;align-items:flex-start;gap:10px;"><span style="color:#00d26a;font-size:10px;margin-top:6px;">&#9679;</span> <span style="font-weight:700;">38</span> DB connections <span style="color:#00d26a;font-size:13px;">(-33%)</span></div>
+            </div>
+          </div>
+        </div>
+        <!-- RIGHT: How AI Diagnosed It -->
+        <div style="background:rgba(20,35,55,0.7);border:1px solid rgba(70,100,140,0.25);border-radius:16px;padding:24px 28px;">
+          <div style="color:#00d2d3;font-weight:700;font-size:16px;margin-bottom:20px;">How AI Diagnosed It</div>
+          <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:18px;">
+            <div style="width:28px;height:28px;min-width:28px;border-radius:50%;background:#00d2d3;color:#0F1A26;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;">1</div>
+            <div><div style="color:#D4DDE8;font-weight:700;font-size:15px;">aws-explorer</div><div style="color:#8899AA;font-size:13px;margin-top:3px;">Read CloudWatch metrics, pod logs, OOMKill events via kubectl</div></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:18px;">
+            <div style="width:28px;height:28px;min-width:28px;border-radius:50%;background:#00d2d3;color:#0F1A26;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;">2</div>
+            <div><div style="color:#D4DDE8;font-weight:700;font-size:15px;">db-explorer</div><div style="color:#8899AA;font-size:13px;margin-top:3px;">Queried hp_sync_log: 26 failures, 17 rebuild retries, zombie entries</div></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:18px;">
+            <div style="width:28px;height:28px;min-width:28px;border-radius:50%;background:#00d2d3;color:#0F1A26;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;">3</div>
+            <div><div style="color:#D4DDE8;font-weight:700;font-size:15px;">sql-query-optimizer</div><div style="color:#8899AA;font-size:13px;margin-top:3px;">Analyzed Aurora CPU (94% peak), IOPS (100K writes), connection sprawl</div></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:18px;">
+            <div style="width:28px;height:28px;min-width:28px;border-radius:50%;background:#E8967D;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;">4</div>
+            <div><div style="color:#D4DDE8;font-weight:700;font-size:15px;">Implementation</div><div style="color:#8899AA;font-size:13px;margin-top:3px;">Sequential Phase 5, chunked Redis invalidation, periodic GC, MERGE_CONCURRENCY=2</div></div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:24px;color:#8899AA;font-size:14px;">
+        Processing <span style="color:#00d2d3;font-weight:700;font-family:'SF Mono','Consolas',monospace;">528K</span> hotels &middot;
+        <span style="color:#00d2d3;font-weight:700;font-family:'SF Mono','Consolas',monospace;">3.3M</span> supplier records &middot;
+        <span style="color:#00d2d3;font-weight:700;font-family:'SF Mono','Consolas',monospace;">499K</span> Typesense docs
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- ABDULLAH WAHEED PRESENTATION (Slides 21-32)             -->
+<!-- ═══════════════════════════════════════════════════════ -->
+
+<!-- ABDULLAH SLIDE 1: Title -->
+<div class="slide-wrapper" data-slide="21" tabindex="-1">
+  <div class="slide-section title-slide">
+    <div class="slide-main">
+      <div class="title-label bullet" style="animation-delay: 0.1s">Travly Frontend Team</div>
+      <h1 class="title-hero bullet" style="animation-delay: 0.2s">How We're Orchestrating<br>Frontend Engineering</h1>
+      <p class="title-sub bullet" style="animation-delay: 0.35s">An AI-native workflow where agents handle debugging, testing, and implementation &mdash; while engineers orchestrate the output.</p>
+      <div class="title-meta bullet" style="animation-delay: 0.5s">
+        <span>Muhammad Abdullah Waheed</span>
+        <span class="dot"></span>
+        <span>Principal Software Engineer</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABDULLAH SLIDE 2: The Shift -->
+<div class="slide-wrapper" tabindex="-1" data-slide="22">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Workflow</span>The Shift</h1>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.35s">
+          <div class="bullet-icon icon-navy ico-list"></div>
+          <div class="bullet-text"><strong>Before:</strong> Read requirements &rarr; explore codebase &rarr; design approach &rarr; implement (bug fix, enhancement, or new feature) &rarr; write tests &rarr; lint/typecheck &rarr; create PR &rarr; request review</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.45s">
+          <div class="bullet-icon icon-coral ico-rocket"></div>
+          <div class="bullet-text"><strong>Now:</strong> Point Claude at the Jira ticket, epic, or Figma design &rarr; agents plan, implement, test, create PR, and review &mdash; across bug fixes, enhancements, and brand new features</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.55s">
+          <div class="bullet-icon icon-lime ico-target"></div>
+          <div class="bullet-text"><strong>Key insight:</strong> The engineer&rsquo;s role shifts from writing every line to orchestrating quality output</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABDULLAH SLIDE 3: Claude Code in Travly Frontend -->
+<div class="slide-wrapper" tabindex="-1" data-slide="23">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Our Setup</span>Claude Code in<br>Travly Frontend</h1>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.35s">
+          <div class="bullet-icon icon-navy ico-terminal"></div>
+          <div class="bullet-text"><strong>Terminal Agent:</strong> Reads & writes code across the entire repo, runs lint/typecheck/tests</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.45s">
+          <div class="bullet-icon icon-periwinkle ico-plug"></div>
+          <div class="bullet-text"><strong>MCP Integrations:</strong> Jira (tickets), GitHub (PRs), Playwright (browser testing), Mixpanel (analytics)</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.55s">
+          <div class="bullet-icon icon-coral ico-gear"></div>
+          <div class="bullet-text"><strong>Custom Skills:</strong> Reusable workflows &mdash; /debug-jira, /pr-review, /epic-resolver, /test-generator, /security-scanner</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.65s">
+          <div class="bullet-icon icon-lime ico-doc"></div>
+          <div class="bullet-text"><strong>CLAUDE.md:</strong> Project rules file that enforces our conventions (Button v2, Zustand patterns, routes, API structure) on every change</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABDULLAH SLIDE 4: Custom Skills -->
+<div class="slide-wrapper" tabindex="-1" data-slide="24">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Infrastructure</span>Custom Skills<br>We Built</h1>
+      <div class="future-grid">
+        <div class="future-card bullet" style="animation-delay: 0.3s">
+          <div class="fc-icon"><div class="bullet-icon icon-coral ico-search"></div></div>
+          <div class="fc-title">/debug-jira</div>
+          <div class="fc-desc">Give it a Jira ticket &rarr; traces bug to exact file &rarr; proposes a fix</div>
+        </div>
+        <div class="future-card bullet" style="animation-delay: 0.4s">
+          <div class="fc-icon"><div class="bullet-icon icon-navy ico-chat"></div></div>
+          <div class="fc-title">/pr-review</div>
+          <div class="fc-desc">Fetches PR diff &rarr; prioritized code review &rarr; posts on GitHub</div>
+        </div>
+        <div class="future-card bullet" style="animation-delay: 0.5s">
+          <div class="fc-icon"><div class="bullet-icon icon-lime ico-check"></div></div>
+          <div class="fc-title">/test-generator</div>
+          <div class="fc-desc">Generates test files with proper mocking for Zustand, TanStack Query, Next.js</div>
+        </div>
+        <div class="future-card bullet" style="animation-delay: 0.6s">
+          <div class="fc-icon"><div class="bullet-icon icon-periwinkle ico-target"></div></div>
+          <div class="fc-title">/security-scanner</div>
+          <div class="fc-desc">Scans for secrets, PII in logs, any types, unvalidated inputs</div>
+        </div>
+        <div class="future-card bullet" style="animation-delay: 0.7s">
+          <div class="fc-icon"><div class="bullet-icon icon-coral ico-agent"></div></div>
+          <div class="fc-title">/epic-resolver</div>
+          <div class="fc-desc">Takes a Jira epic &rarr; resolves all tickets with 5 specialized agents</div>
+        </div>
+        <div class="future-card bullet" style="animation-delay: 0.8s">
+          <div class="fc-icon"><div class="bullet-icon icon-navy ico-doc"></div></div>
+          <div class="fc-title">CLAUDE.md</div>
+          <div class="fc-desc">Project rules file &mdash; enforces conventions on every change automatically</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABDULLAH SLIDE 5: Epic Resolver -->
+<div class="slide-wrapper" tabindex="-1" data-slide="25">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Example 1</span>Epic Resolver</h1>
+      <div class="flow bullet" style="animation-delay: 0.3s">
+        <span class="flow-step">Fetch Jira</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Diagnose & Fix</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Write Tests</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Verify</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Create PR</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Code Review</span>
+      </div>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.4s">
+          <div class="bullet-icon icon-coral ico-arrow"></div>
+          <div class="bullet-text"><strong>Input:</strong> /epic-resolver TRAV-3411 &mdash; one command to resolve all 9 pending subtasks</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.5s">
+          <div class="bullet-icon icon-navy ico-agent"></div>
+          <div class="bullet-text"><strong>Agents:</strong> 5 per ticket &mdash; Ticket Resolver, Test Writer, Dev Verifier, PR Publisher, PR Reviewer</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.6s">
+          <div class="bullet-icon icon-lime ico-clock"></div>
+          <div class="bullet-text"><strong>Result:</strong> 9 PRs created in 58 minutes (~6.5 min/ticket) with code review and testing</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Screenshot 1: Terminal starting the epic resolver with subtasks table -->
+  <div class="slide-section screenshot-section">
+    <div class="screenshot-card" style="padding: 20px;">
+      <img src="screenshots/epic-resolver-1.png" alt="Epic Resolver: Terminal starting with detected subtasks" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; position: relative; z-index: 1;" />
+    </div>
+  </div>
+
+  <!-- Screenshot 2: Jira epic TRAV-3411 with subtasks -->
+  <div class="slide-section screenshot-section">
+    <div class="screenshot-card" style="padding: 20px;">
+      <img src="screenshots/epic-resolver-2.png" alt="Jira TRAV-3411 epic with all 9 subtasks" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; position: relative; z-index: 1;" />
+    </div>
+  </div>
+
+  <!-- Screenshot 3: Final Epic Resolver Report table -->
+  <div class="slide-section screenshot-section">
+    <div class="screenshot-card" style="padding: 20px;">
+      <img src="screenshots/epic-resolver-3.png" alt="Epic Resolver: Final report with all 9 tickets resolved" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; position: relative; z-index: 1;" />
+    </div>
+  </div>
+
+  <!-- Screenshot 4: PRs ready for review + review verdict table -->
+  <div class="slide-section screenshot-section">
+    <div class="screenshot-card" style="padding: 20px;">
+      <img src="screenshots/epic-resolver-4.png" alt="Epic Resolver: PRs ready for review and review verdict table" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; position: relative; z-index: 1;" />
+    </div>
+  </div>
+
+  <!-- Final section: The 9 PRs detail -->
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">TRAV-3411</span>The 9 PRs</h1>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.3s">
+          <div class="bullet-text"><strong>#767</strong> &mdash; User ID for reviewer profile navigation <span style="opacity:0.5">hotel &middot; 09:57</span></div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.35s">
+          <div class="bullet-text"><strong>#768</strong> &mdash; Name-initial avatar fallback <span style="opacity:0.5">hotel &middot; 10:06</span></div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.4s">
+          <div class="bullet-text"><strong>#769</strong> &mdash; Enable profile sharing with connections <span style="opacity:0.5">profile &middot; 10:14</span></div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.45s">
+          <div class="bullet-text"><strong>#770</strong> &mdash; Trip activity field validation <span style="opacity:0.5">trips &middot; 10:22</span></div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.5s">
+          <div class="bullet-text"><strong>#771</strong> &mdash; Persist guest count on hotel details <span style="opacity:0.5">search &middot; 10:30</span></div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.55s">
+          <div class="bullet-text"><strong>#772</strong> &mdash; Scroll-snap bounce fix <span style="opacity:0.5">search &middot; 10:36</span></div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.6s">
+          <div class="bullet-text"><strong>#773</strong> &mdash; Share modal padding <span style="opacity:0.5">ui &middot; 10:41</span></div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.65s">
+          <div class="bullet-text"><strong>#774</strong> &mdash; Whitespace in create trip modal <span style="opacity:0.5">trips &middot; 10:48</span></div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.7s">
+          <div class="bullet-text"><strong>#775</strong> &mdash; OTP timer tab throttling fix <span style="opacity:0.5">auth &middot; 10:55</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABDULLAH SLIDE 6: 5-Agent Pipeline -->
+<div class="slide-wrapper" tabindex="-1" data-slide="26">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Architecture</span>5-Agent Pipeline</h1>
+      <div class="flow bullet" style="animation-delay: 0.3s">
+        <span class="flow-step">Ticket Resolver</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Test Writer</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Dev Verifier</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">PR Publisher</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">PR Reviewer</span>
+      </div>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.4s">
+          <div class="bullet-icon icon-navy ico-search"></div>
+          <div class="bullet-text"><strong>Ticket Resolver:</strong> Fetches Jira ticket, traces execution path, identifies root cause, implements the fix</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.5s">
+          <div class="bullet-icon icon-lime ico-check"></div>
+          <div class="bullet-text"><strong>Test Writer + Dev Verifier:</strong> Writes unit tests (Jest + RTL), then verifies fix via Playwright on dev server</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.6s">
+          <div class="bullet-icon icon-coral ico-branch"></div>
+          <div class="bullet-text"><strong>PR Publisher + Reviewer:</strong> Runs lint/tsgo/test, creates PR, posts code review, auto-fixes critical issues</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABDULLAH SLIDE 7: Mixpanel Integration -->
+<div class="slide-wrapper" tabindex="-1" data-slide="27">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Example 2</span>Mixpanel<br>Integration</h1>
+      <div class="flow bullet" style="animation-delay: 0.3s">
+        <span class="flow-step">Plan as PM</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Implement</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Playwright Test</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Mixpanel MCP</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Code Review</span>
+      </div>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.4s">
+          <div class="bullet-icon icon-periwinkle ico-doc"></div>
+          <div class="bullet-text"><strong>Planning:</strong> Claude was prompted as a performance marketer expert in analytics & ROI measurement &mdash; created the full integration plan</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.5s">
+          <div class="bullet-icon icon-navy ico-wrench"></div>
+          <div class="bullet-text"><strong>Scale:</strong> 63 events defined, 48 files modified, 5 new files, 4 conversion funnels &mdash; across auth, search, hotel, checkout, subscriptions, trips</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.6s">
+          <div class="bullet-icon icon-lime ico-chart"></div>
+          <div class="bullet-text"><strong>Verification:</strong> Tested funnels via Playwright browser automation, verified events in Mixpanel Live View via MCP</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Screenshot 1: Mixpanel Integration Plan document -->
+  <div class="slide-section screenshot-section">
+    <div class="screenshot-card" style="padding: 20px;">
+      <img src="screenshots/mixpanel-plan.png" alt="Mixpanel Event Integration Plan: context, naming convention, complete event inventory" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; position: relative; z-index: 1;" />
+    </div>
+  </div>
+
+  <!-- Screenshot 2: Mixpanel MCP validation of added events -->
+  <div class="slide-section screenshot-section">
+    <div class="screenshot-card" style="padding: 20px;">
+      <img src="screenshots/mixpanel-validation.png" alt="Mixpanel MCP validation: events verified, funnel report, page_viewed breakdown" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; position: relative; z-index: 1;" />
+    </div>
+  </div>
+</div>
+
+<!-- ABDULLAH SLIDE 8: Search Refactoring -->
+<div class="slide-wrapper" tabindex="-1" data-slide="28">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Example 3</span>Search<br>Refactoring</h1>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.35s">
+          <div class="bullet-icon icon-coral ico-fire"></div>
+          <div class="bullet-text"><strong>Scale:</strong> 119 files changed, 6,897 lines added, 27 commits &mdash; entire search-to-booking pipeline refactored</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.45s">
+          <div class="bullet-icon icon-navy ico-refresh"></div>
+          <div class="bullet-text"><strong>Before:</strong> SSE-based search, single provider, coupled v2/search, basic autocomplete</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.55s">
+          <div class="bullet-icon icon-lime ico-rocket"></div>
+          <div class="bullet-text"><strong>After:</strong> Typesense-powered paginated search, multi-supplier, dynamic pricing, new autocomplete, updated checkout & booking</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.65s">
+          <div class="bullet-icon icon-periwinkle ico-branch"></div>
+          <div class="bullet-text"><strong>Process:</strong> First decoupled v2/search from unversioned search, then refactored each independently &mdash; all via Claude</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABDULLAH SLIDE 9a: /debug-jira -->
+<div class="slide-wrapper" tabindex="-1" data-slide="29">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Daily Workflow</span>/debug-jira</h1>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.35s">
+          <div class="bullet-icon icon-coral ico-search"></div>
+          <div class="bullet-text"><strong>Input:</strong> Paste a Jira ticket key &mdash; Claude fetches the ticket via MCP</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.45s">
+          <div class="bullet-icon icon-navy ico-wrench"></div>
+          <div class="bullet-text"><strong>Process:</strong> Traces the bug in code, identifies root cause with file + line, explains the mechanism</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.55s">
+          <div class="bullet-icon icon-lime ico-check"></div>
+          <div class="bullet-text"><strong>Output:</strong> Targeted fix proposal &mdash; no speculative changes, minimal diff</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="slide-section screenshot-section">
+    <div class="screenshot-card" style="padding: 20px;">
+      <img src="screenshots/debug-jira-1.png" alt="Jira ticket: Background navigation to Hotel Detail page when opening wishlist popup causes error on back action" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; position: relative; z-index: 1;" />
+    </div>
+  </div>
+  <div class="slide-section screenshot-section">
+    <div class="screenshot-card" style="padding: 20px;">
+      <img src="screenshots/debug-jira-2.png" alt="Jira ticket: Cancel Booking button not displayed properly" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; position: relative; z-index: 1;" />
+    </div>
+  </div>
+</div>
+
+<!-- ABDULLAH SLIDE 9b: /pr-review -->
+<div class="slide-wrapper" tabindex="-1" data-slide="30">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Daily Workflow</span>/pr-review</h1>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.35s">
+          <div class="bullet-icon icon-navy ico-chat"></div>
+          <div class="bullet-text"><strong>Input:</strong> PR number or URL &mdash; fetches full diff and reads affected files for context</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.45s">
+          <div class="bullet-icon icon-coral ico-search"></div>
+          <div class="bullet-text"><strong>Review:</strong> Prioritized findings &mdash; Critical, Important, Minor &mdash; with concrete fixes for each</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.55s">
+          <div class="bullet-icon icon-lime ico-check"></div>
+          <div class="bullet-text"><strong>Output:</strong> Posts review on GitHub after user approval</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Screenshot 1: PR review posted on GitHub -->
+  <div class="slide-section screenshot-section">
+    <div class="screenshot-card" style="padding: 20px;">
+      <img src="screenshots/pr-review-1.png" alt="PR review posted by Claude on GitHub: Critical and Minor findings" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; position: relative; z-index: 1;" />
+    </div>
+  </div>
+
+  <!-- Screenshot 2: PR review posted on GitHub -->
+  <div class="slide-section screenshot-section">
+    <div class="screenshot-card" style="padding: 20px;">
+      <img src="screenshots/pr-review-2.png" alt="PR review posted by Claude on GitHub: Critical, Important, and Minor findings" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; position: relative; z-index: 1;" />
+    </div>
+  </div>
+</div>
+
+<!-- ABDULLAH SLIDE 10: Quality & Safety -->
+<div class="slide-wrapper" tabindex="-1" data-slide="31">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Guardrails</span>Quality & Safety<br>Built In</h1>
+      <div class="future-grid two-col">
+        <div class="future-card bullet" style="animation-delay: 0.35s">
+          <div class="fc-icon"><div class="bullet-icon icon-lime ico-check"></div></div>
+          <div class="fc-title">Every Code Change</div>
+          <div class="fc-desc">yarn lint, yarn tsgo, yarn test &mdash; all must pass before any commit. Conventional commit messages enforced.</div>
+        </div>
+        <div class="future-card bullet" style="animation-delay: 0.45s">
+          <div class="fc-icon"><div class="bullet-icon icon-coral ico-target"></div></div>
+          <div class="fc-title">Security Rules</div>
+          <div class="fc-desc">No PII in logs, no hardcoded secrets, no any types, Zod validation on all form inputs.</div>
+        </div>
+        <div class="future-card bullet" style="animation-delay: 0.55s">
+          <div class="fc-icon"><div class="bullet-icon icon-navy ico-branch"></div></div>
+          <div class="fc-title">Git Safety</div>
+          <div class="fc-desc">Never force-pushes, never amends, never merges to main, never skips hooks. One ticket = one branch = one PR.</div>
+        </div>
+        <div class="future-card bullet" style="animation-delay: 0.65s">
+          <div class="fc-icon"><div class="bullet-icon icon-periwinkle ico-search"></div></div>
+          <div class="fc-title">Code Review Criteria</div>
+          <div class="fc-desc">Correctness, data integrity, TypeScript safety, state management conventions, performance, accessibility.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABDULLAH SLIDE 11: What's Next -->
+<div class="slide-wrapper" tabindex="-1" data-slide="32">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">What's Next</span>Playwright E2E in<br>the Pipeline</h1>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.35s">
+          <div class="bullet-icon icon-lime ico-check"></div>
+          <div class="bullet-text"><strong>Just integrated:</strong> End-to-end testing with Playwright &mdash; a full suite of automated browser tests covering our critical user flows</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.45s">
+          <div class="bullet-icon icon-coral ico-target"></div>
+          <div class="bullet-text"><strong>The plan:</strong> Every agent-generated change will trigger the relevant E2E tests on the affected pages before the PR is created</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.55s">
+          <div class="bullet-icon icon-navy ico-refresh"></div>
+          <div class="bullet-text"><strong>The payoff:</strong> No more silent regressions &mdash; agents will verify that nothing else on the affected pages is broken, not just the one thing they fixed</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.65s">
+          <div class="bullet-icon icon-periwinkle ico-rocket"></div>
+          <div class="bullet-text"><strong>Impact:</strong> Closes the last trust gap &mdash; full automated verification from ticket to merged PR, with zero manual QA in the loop for most changes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- HAMZA WALEED PRESENTATION (Slides 33-44)               -->
+<!-- ═══════════════════════════════════════════════════════ -->
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- SLIDE 23: Title -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="slide-wrapper" data-slide="33" tabindex="-1">
+  <div class="slide-section title-slide">
+    <div class="slide-main">
+      <div class="title-label bullet" style="animation-delay: 0.1s">Travly Mobile Team</div>
+      <h1 class="title-hero bullet" style="animation-delay: 0.2s">AI-Native Agentic<br>Engineering Workflow</h1>
+      <p class="title-sub bullet" style="animation-delay: 0.35s">How the mobile team utilizes Claude Code to ship faster with autonomous agents, MCP integrations, and agentic workflows</p>
+      <div class="title-meta bullet" style="animation-delay: 0.5s">
+        <span>Hamza Waleed</span>
+        <span class="dot"></span>
+        <span>Principal Software Engineer</span>
+        <span class="dot"></span>
+        <span>Arbisoft</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- SLIDE 24: Skills, Agents & Commands -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="slide-wrapper" tabindex="-1" data-slide="34">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Infrastructure</span>Skills, Agents<br>& Commands</h1>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.35s">
+          <div class="bullet-icon icon-navy ico-agent"></div>
+          <div class="bullet-text"><strong>Agents:</strong> <code>create-jira</code> <code>debug-rn</code> <code>review-pr</code> <code>analyze-crashlytics</code> <code>write-detox-test</code> <code>fetch-jira</code></div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.45s">
+          <div class="bullet-icon icon-periwinkle ico-gear"></div>
+          <div class="bullet-text"><strong>Skills:</strong> PR description format, Jira ticket format, commit message format</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.55s">
+          <div class="bullet-icon icon-coral ico-package"></div>
+          <div class="bullet-text"><strong>One prompt:</strong> &ldquo;Create all the skills and agents our mobile team needs&rdquo; &mdash; done in minutes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-section screenshot-section" data-ss="1"><div class="screenshot-card"><img src="../skills-agents-commands/1.png" alt="Skills overview"></div></div>
+  <div class="slide-section screenshot-section" data-ss="2"><div class="screenshot-card"><img src="../skills-agents-commands/2.png" alt="Agent definitions"></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- SLIDE 25: API Endpoint Deprecation -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="slide-wrapper" tabindex="-1" data-slide="35">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Deprecation</span>API Endpoint Deprecation</h1>
+      <div class="flow bullet" style="animation-delay: 0.3s">
+        <span class="flow-step">Slack Message</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Claude Code</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">PR Opened</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Jira Tickets</span>
+      </div>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.4s">
+          <div class="bullet-icon icon-coral ico-chat"></div>
+          <div class="bullet-text"><strong>Input:</strong> Passed Saleem's Slack message directly to Claude Code</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.5s">
+          <div class="bullet-icon icon-navy ico-wrench"></div>
+          <div class="bullet-text"><strong>Execution:</strong> Agent identified all deprecated endpoints, updated code, and ran tests</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.6s">
+          <div class="bullet-icon icon-lime ico-list"></div>
+          <div class="bullet-text"><strong>Output:</strong> Opened a PR for review + created Jira tickets for QA testing</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-section screenshot-section" data-ss="1"><div class="screenshot-card"><img src="saleem-slack-msg.png" alt="Saleem's Slack message"></div></div>
+  <div class="slide-section screenshot-section" data-ss="2"><div class="screenshot-card"><img src="../api-endpoint-depreciation/1.png" alt="Screenshot 1"></div></div>
+  <div class="slide-section screenshot-section" data-ss="2"><div class="screenshot-card"><img src="../api-endpoint-depreciation/2.png" alt="Screenshot 2"></div></div>
+  <div class="slide-section screenshot-section" data-ss="3"><div class="screenshot-card"><img src="../api-endpoint-depreciation/3.png" alt="Screenshot 3"></div></div>
+  <div class="slide-section screenshot-section" data-ss="4"><div class="screenshot-card"><img src="../api-endpoint-depreciation/4.png" alt="Screenshot 4"></div></div>
+  <div class="slide-section screenshot-section" data-ss="5"><div class="screenshot-card"><img src="../api-endpoint-depreciation/5.png" alt="Screenshot 5"></div></div>
+  <div class="slide-section screenshot-section" data-ss="6"><div class="screenshot-card"><img src="../api-endpoint-depreciation/6.png" alt="Screenshot 6"></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- SLIDE 26: Agent Resolving GitHub Feedback -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="slide-wrapper" tabindex="-1" data-slide="36">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Code Review</span>Agent Resolving<br>GitHub Feedback</h1>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.35s">
+          <div class="bullet-icon icon-periwinkle ico-inbox"></div>
+          <div class="bullet-text"><strong>Trigger:</strong> PR review comments received on GitHub from teammates</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.45s">
+          <div class="bullet-icon icon-navy ico-search"></div>
+          <div class="bullet-text"><strong>Analysis:</strong> Agent reads each comment, understands context, and plans fixes</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.55s">
+          <div class="bullet-icon icon-lime ico-check"></div>
+          <div class="bullet-text"><strong>Resolution:</strong> Pushes fixes, responds to comments, and requests re-review</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-section screenshot-section" data-ss="1"><div class="screenshot-card"><img src="../agent-resolving-github-feedback/1.png" alt="Screenshot 1"></div></div>
+  <div class="slide-section screenshot-section" data-ss="2"><div class="screenshot-card"><img src="../agent-resolving-github-feedback/2.png" alt="Screenshot 2"></div></div>
+  <div class="slide-section screenshot-section" data-ss="3"><div class="screenshot-card"><img src="../agent-resolving-github-feedback/3.png" alt="Screenshot 3"></div></div>
+  <div class="slide-section screenshot-section" data-ss="4"><div class="screenshot-card"><img src="../agent-resolving-github-feedback/4.png" alt="Screenshot 4"></div></div>
+  <div class="slide-section screenshot-section" data-ss="5"><div class="screenshot-card"><img src="../agent-resolving-github-feedback/5.png" alt="Screenshot 5"></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- SLIDE 27: Automated E2E Tests -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="slide-wrapper" tabindex="-1" data-slide="37">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Test Planning</span>Detox Integration<br>Planning</h1>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.35s">
+          <div class="bullet-icon icon-lime ico-target"></div>
+          <div class="bullet-text"><strong>Prompt:</strong> Asked Claude Code to plan Detox integration into the React Native project</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.45s">
+          <div class="bullet-icon icon-navy ico-doc"></div>
+          <div class="bullet-text"><strong>Plan:</strong> Agent generated a comprehensive integration plan &mdash; config, setup, test structure</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.55s">
+          <div class="bullet-icon icon-coral ico-check"></div>
+          <div class="bullet-text"><strong>Review:</strong> Reviewed the plan, approved &mdash; ready for execution in a follow-up session</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-section screenshot-section" data-ss="1"><div class="screenshot-card"><img src="../plan-detox/1.png" alt="Screenshot 1"></div></div>
+  <div class="slide-section screenshot-section" data-ss="2"><div class="screenshot-card"><img src="../plan-detox/2.png" alt="Screenshot 2"></div></div>
+  <div class="slide-section screenshot-section" data-ss="3"><div class="screenshot-card"><img src="../plan-detox/3.png" alt="Screenshot 3"></div></div>
+  <div class="slide-section screenshot-section" data-ss="4"><div class="screenshot-card"><img src="../plan-detox/4.png" alt="Screenshot 4"></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- SLIDE 28: Mixpanel Events Integration -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="slide-wrapper" tabindex="-1" data-slide="38">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Analytics</span>Mixpanel Events<br>Integration Cycle</h1>
+      <div class="flow bullet" style="animation-delay: 0.3s">
+        <span class="flow-step">Plan</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">PM Review</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Integrate</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Audit</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Fix</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Repeat</span>
+      </div>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.4s">
+          <div class="bullet-icon icon-periwinkle ico-doc"></div>
+          <div class="bullet-text"><strong>Plan:</strong> Generated a huge plan to integrate Mixpanel events across entire codebase</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.5s">
+          <div class="bullet-icon icon-lime ico-check"></div>
+          <div class="bullet-text"><strong>Review:</strong> PM reviewed and approved &mdash; then Claude Code integrated everything</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.6s">
+          <div class="bullet-icon icon-coral ico-search"></div>
+          <div class="bullet-text"><strong>Audit:</strong> Ran Mixpanel audit &mdash; found missing/invalid events &mdash; fix plan passed to new agent</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- SLIDE 29: Mixpanel Data via MCP -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="slide-wrapper" tabindex="-1" data-slide="39">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Data Pipeline</span>Mixpanel Data<br>via MCP</h1>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.35s">
+          <div class="bullet-icon icon-navy ico-plug"></div>
+          <div class="bullet-text"><strong>MCP Server:</strong> Connected Mixpanel as a data source via Model Context Protocol</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.45s">
+          <div class="bullet-icon icon-periwinkle ico-chart"></div>
+          <div class="bullet-text"><strong>Live Data:</strong> Agent queries real event data, funnels, and retention metrics in real-time</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.55s">
+          <div class="bullet-icon icon-lime ico-target"></div>
+          <div class="bullet-text"><strong>Use Case:</strong> Cross-reference tracked events with codebase &mdash; find gaps, validate data quality</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-section screenshot-section" data-ss="1"><div class="screenshot-card"><img src="../mixpanel-data-via-mcp/1.png" alt="Screenshot 1"></div></div>
+  <div class="slide-section screenshot-section" data-ss="2"><div class="screenshot-card"><img src="../mixpanel-data-via-mcp/2.png" alt="Screenshot 2"></div></div>
+  <div class="slide-section screenshot-section" data-ss="3"><div class="screenshot-card"><img src="../mixpanel-data-via-mcp/3.png" alt="Screenshot 3"></div></div>
+  <div class="slide-section screenshot-section" data-ss="4"><div class="screenshot-card"><img src="../mixpanel-data-via-mcp/4.png" alt="Screenshot 4"></div></div>
+  <div class="slide-section screenshot-section" data-ss="5"><div class="screenshot-card"><img src="../mixpanel-data-via-mcp/5.png" alt="Screenshot 5"></div></div>
+  <div class="slide-section screenshot-section" data-ss="6"><div class="screenshot-card"><img src="../mixpanel-data-via-mcp/6.png" alt="Screenshot 6"></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- SLIDE 31: Crashlytics Pipeline -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="slide-wrapper" tabindex="-1" data-slide="41">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Crash Resolution</span>Crashlytics to<br>PR Pipeline</h1>
+      <div class="flow bullet" style="animation-delay: 0.3s">
+        <span class="flow-step">Crashlytics</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Analyze</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Fix</span>
+        <span class="flow-arrow">&#8594;</span>
+        <span class="flow-step">Jira + PR</span>
+      </div>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.4s">
+          <div class="bullet-icon icon-coral ico-fire"></div>
+          <div class="bullet-text"><strong>Pull:</strong> Agent fetches top crash reports from Firebase Crashlytics via MCP</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.5s">
+          <div class="bullet-icon icon-navy ico-wrench"></div>
+          <div class="bullet-text"><strong>Fix:</strong> Analyzes stack traces, locates root cause in codebase, applies fix</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.6s">
+          <div class="bullet-icon icon-lime ico-list"></div>
+          <div class="bullet-text"><strong>Ship:</strong> Creates Jira bug ticket and opens PR with proper description</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-section screenshot-section" data-ss="1"><div class="screenshot-card"><img src="../crashlytics-to-pr-pipeline/1.png" alt="Screenshot 1"></div></div>
+  <div class="slide-section screenshot-section" data-ss="2"><div class="screenshot-card"><img src="../crashlytics-to-pr-pipeline/2.png" alt="Screenshot 2"></div></div>
+  <div class="slide-section screenshot-section" data-ss="3"><div class="screenshot-card"><img src="../crashlytics-to-pr-pipeline/3.png" alt="Screenshot 3"></div></div>
+  <div class="slide-section screenshot-section" data-ss="4"><div class="screenshot-card"><img src="../crashlytics-to-pr-pipeline/4.png" alt="Screenshot 4"></div></div>
+  <div class="slide-section screenshot-section" data-ss="5"><div class="screenshot-card"><img src="../crashlytics-to-pr-pipeline/5.png" alt="Screenshot 5"></div></div>
+  <div class="slide-section screenshot-section" data-ss="6"><div class="screenshot-card"><img src="../crashlytics-to-pr-pipeline/6.png" alt="Screenshot 6"></div></div>
+  <div class="slide-section screenshot-section" data-ss="7"><div class="screenshot-card"><img src="../crashlytics-to-pr-pipeline/7.png" alt="Screenshot 7"></div></div>
+  <div class="slide-section screenshot-section" data-ss="8"><div class="screenshot-card"><img src="../crashlytics-to-pr-pipeline/8.png" alt="Screenshot 8"></div></div>
+  <div class="slide-section screenshot-section" data-ss="9"><div class="screenshot-card"><img src="../crashlytics-to-pr-pipeline/9.png" alt="Screenshot 9"></div></div>
+  <div class="slide-section screenshot-section" data-ss="10"><div class="screenshot-card"><img src="../crashlytics-to-pr-pipeline/10.png" alt="Screenshot 10"></div></div>
+  <div class="slide-section screenshot-section" data-ss="11"><div class="screenshot-card"><img src="../crashlytics-to-pr-pipeline/11.png" alt="Screenshot 11"></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- SLIDE 32: Jira Multi-Agent Pipeline -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="slide-wrapper" tabindex="-1" data-slide="42">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">Automation</span>Jira to PRs<br>Multi-Agent Pipeline</h1>
+      <div class="bullets">
+        <div class="bullet" style="animation-delay: 0.35s">
+          <div class="bullet-icon icon-navy ico-list"></div>
+          <div class="bullet-text"><strong>Plan:</strong> Pulled todo items from Jira ticket &mdash; planned each in separate MD files via Jira MCP</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.45s">
+          <div class="bullet-icon icon-periwinkle ico-terminal"></div>
+          <div class="bullet-text"><strong>Parallel:</strong> Opened multiple tmux windows, passed each plan to a separate Claude Code session</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.55s">
+          <div class="bullet-icon icon-lime ico-branch"></div>
+          <div class="bullet-text"><strong>Worktrees:</strong> Each agent worked in a separate git worktree &mdash; isolated branches, no conflicts</div>
+        </div>
+        <div class="bullet" style="animation-delay: 0.65s">
+          <div class="bullet-icon icon-coral ico-rocket"></div>
+          <div class="bullet-text"><strong>Output:</strong> Separate PRs with proper descriptions + tickets moved to "Ready for Review"</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-section screenshot-section" data-ss="1"><div class="screenshot-card"><img src="../jira-to-prs-multi-agent-pipeline/1.png" alt="Screenshot 1"></div></div>
+  <div class="slide-section screenshot-section" data-ss="2"><div class="screenshot-card"><img src="../jira-to-prs-multi-agent-pipeline/2.png" alt="Screenshot 2"></div></div>
+  <div class="slide-section screenshot-section" data-ss="3"><div class="screenshot-card"><img src="../jira-to-prs-multi-agent-pipeline/3.png" alt="Screenshot 3"></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- SLIDE 33: Future Plans -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="slide-wrapper" tabindex="-1" data-slide="43">
+  <div class="slide-section">
+    <div class="slide-main">
+      <h1 class="slide-hero bullet" style="animation-delay: 0.1s"><span class="hero-label">What's Next</span>Future Plans</h1>
+      <div class="future-grid">
+        <div class="future-card bullet" style="animation-delay: 0.35s">
+          <div class="fc-icon"><div class="bullet-icon icon-periwinkle ico-chart"></div></div>
+          <div class="fc-title">Periodic Analytics Health Check</div>
+        </div>
+        <div class="future-card bullet" style="animation-delay: 0.45s">
+          <div class="fc-icon"><div class="bullet-icon icon-coral ico-fire"></div></div>
+          <div class="fc-title">Weekly Crash Auto-Fix</div>
+        </div>
+        <div class="future-card bullet" style="animation-delay: 0.55s">
+          <div class="fc-icon"><div class="bullet-icon icon-navy ico-refresh"></div></div>
+          <div class="fc-title">Dependency Update Agent</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-section screenshot-section" data-ss="1"><div class="screenshot-card"><span class="screenshot-placeholder-icon"></span><span class="screenshot-label">Screenshot 1 &mdash; Scheduled agents</span></div></div>
+  <div class="slide-section screenshot-section" data-ss="2"><div class="screenshot-card"><span class="screenshot-placeholder-icon"></span><span class="screenshot-label">Screenshot 2</span></div></div>
+  <div class="slide-section screenshot-section" data-ss="3"><div class="screenshot-card"><span class="screenshot-placeholder-icon"></span><span class="screenshot-label">Screenshot 3</span></div></div>
+  <div class="slide-section screenshot-section" data-ss="4"><div class="screenshot-card"><span class="screenshot-placeholder-icon"></span><span class="screenshot-label">Screenshot 4</span></div></div>
+  <div class="slide-section screenshot-section" data-ss="5"><div class="screenshot-card"><span class="screenshot-placeholder-icon"></span><span class="screenshot-label">Screenshot 5</span></div></div>
+  <div class="slide-section screenshot-section" data-ss="6"><div class="screenshot-card"><span class="screenshot-placeholder-icon"></span><span class="screenshot-label">Screenshot 6</span></div></div>
+  <div class="slide-section screenshot-section" data-ss="7"><div class="screenshot-card"><span class="screenshot-placeholder-icon"></span><span class="screenshot-label">Screenshot 7</span></div></div>
+  <div class="slide-section screenshot-section" data-ss="8"><div class="screenshot-card"><span class="screenshot-placeholder-icon"></span><span class="screenshot-label">Screenshot 8</span></div></div>
+  <div class="slide-section screenshot-section" data-ss="9"><div class="screenshot-card"><span class="screenshot-placeholder-icon"></span><span class="screenshot-label">Screenshot 9</span></div></div>
+  <div class="slide-section screenshot-section" data-ss="10"><div class="screenshot-card"><span class="screenshot-placeholder-icon"></span><span class="screenshot-label">Screenshot 10</span></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- SLIDE 34: Thank You -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="slide-wrapper" tabindex="-1" data-slide="44">
+  <div class="slide-section thank-you-slide">
+    <div class="slide-main">
+      <h1 class="thank-you-text" id="thankYouText">Thank You</h1>
+      <p class="questions-text">Questions?</p>
+    </div>
+  </div>
+</div>
+
+<!-- Parked car for final slide -->
+<div class="car-parked" id="carParked">
+  <div class="car-wind-streak"></div>
+  <div class="car-wind-streak"></div>
+  <div class="car-wind-streak"></div>
+  <div class="dipper-light"></div>
+  <div class="dipper-light dipper-light-outer"></div>
+  <div class="smoke-system" id="parkedSmokeSystem"></div>
+  <svg class="car-svg" viewBox="0 0 48 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M8 14 L12 6 L30 6 L36 10 L42 10 L44 14 L44 18 L4 18 L4 14 Z" fill="var(--coral)"/>
+    <path d="M12 6 L30 6 L36 10 L11 10 Z" fill="#C06B52"/>
+    <path d="M14 7 L18 7 L18 10 L13 10 Z" fill="rgba(220,240,255,0.85)"/>
+    <path d="M20 7 L28 7 L33 10 L20 10 Z" fill="rgba(220,240,255,0.85)"/>
+    <rect x="42" y="11" width="3" height="3" rx="1" fill="var(--lime)" opacity="0.95"/>
+    <rect x="4" y="13" width="2" height="3" rx="1" fill="#ff4757"/>
+    <rect x="3" y="14" width="1.5" height="4" rx="0.5" fill="var(--gray-500)"/>
+    <rect x="43.5" y="14" width="1.5" height="4" rx="0.5" fill="var(--gray-500)"/>
+    <circle cx="14" cy="18" r="4.2" fill="var(--gray-700)"/>
+    <circle cx="14" cy="18" r="2.2" fill="var(--gray-200)" class="wheel wheel-rear"/>
+    <circle cx="36" cy="18" r="4.2" fill="var(--gray-700)"/>
+    <circle cx="36" cy="18" r="2.2" fill="var(--gray-200)" class="wheel wheel-front"/>
+    <line x1="14" y1="15.8" x2="14" y2="20.2" stroke="var(--gray-500)" stroke-width="0.7" class="spoke spoke-rear"/>
+    <line x1="12.4" y1="16.8" x2="15.6" y2="19.2" stroke="var(--gray-500)" stroke-width="0.7" class="spoke spoke-rear"/>
+    <line x1="36" y1="15.8" x2="36" y2="20.2" stroke="var(--gray-500)" stroke-width="0.7" class="spoke spoke-front"/>
+    <line x1="34.4" y1="16.8" x2="37.6" y2="19.2" stroke="var(--gray-500)" stroke-width="0.7" class="spoke spoke-front"/>
+  </svg>
+</div>
+<div class="parked-road">
+  <div class="parked-road-stripes"></div>
+</div>
+
+
+<script src="presentation.js"></script>
+
+</body>
+</html>
